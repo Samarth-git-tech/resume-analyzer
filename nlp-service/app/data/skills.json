@@ -328,7 +328,15 @@
     {"name": "accountability", "category": "soft_skills", "ambiguous": false},
     {"name": "resilience", "category": "soft_skills", "ambiguous": false},
     {"name": "empathy", "category": "soft_skills", "ambiguous": false},
-    {"name": "prioritization", "category": "soft_skills", "ambiguous": false}
+    {"name": "prioritization", "category": "soft_skills", "ambiguous": false},
+
+    {"name": "microservices", "category": "concepts", "ambiguous": false},
+    {"name": "distributed systems", "category": "concepts", "ambiguous": false},
+    {"name": "system design", "category": "concepts", "ambiguous": false},
+    {"name": "api design", "category": "concepts", "ambiguous": false},
+    {"name": "data structures", "category": "concepts", "ambiguous": false},
+    {"name": "algorithms", "category": "concepts", "ambiguous": false},
+    {"name": "version control", "category": "concepts", "ambiguous": false}
   ]
 }
 

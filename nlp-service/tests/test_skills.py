@@ -114,3 +114,21 @@ def test_ignore_urls_and_emails_in_skill_matching():
     assert "github" in detected_skills
     assert "git" in detected_skills
 
+def test_concept_terms_detection():
+    """
+    Verifies that all 10 core non-ambiguous concept terms are accurately detected.
+    """
+    text = (
+        "Experienced in microservices, distributed systems, system design, and API design. "
+        "Proficient in data structures, algorithms, machine learning, unit testing, "
+        "responsive design, and version control."
+    )
+    detected = detector.detect_skills(text)
+    concepts = [
+        "microservices", "distributed systems", "system design", "api design",
+        "data structures", "algorithms", "machine learning", "unit testing",
+        "responsive design", "version control"
+    ]
+    for c in concepts:
+        assert c in detected, f"Concept term '{c}' was not detected"
+
