@@ -148,3 +148,21 @@ def test_git_and_bash_not_ambiguous():
     assert "git" in detected, "'git' should be detected even without other tech terms on the line"
     assert "bash" in detected, "'bash' should be detected even without other tech terms on the line"
 
+def test_url_stripping_keeps_dotted_skills():
+    """
+    URL and email stripping must not remove skills containing dots:
+    A Skills section with 'Node.js, Vue.js' still detects node.js and vue.js,
+    while 'github.com/jane' in the contact line detects nothing.
+    """
+    text = (
+        "Jane Doe\n"
+        "Contact: github.com/jane | Email: jane@example.com\n"
+        "Skills\n"
+        "Node.js, Vue.js, React\n"
+    )
+    detected = detector.detect_skills(text, skills_section_text="Node.js, Vue.js, React")
+    assert "node.js" in detected, "'node.js' was erroneously stripped"
+    assert "vue.js" in detected, "'vue.js' was erroneously stripped"
+    assert "react" in detected
+    assert "github" not in detected, "'github' from 'github.com/jane' must not be detected"
+

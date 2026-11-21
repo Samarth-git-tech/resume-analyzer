@@ -7,7 +7,10 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 SKILLS_FILE = os.path.join(DATA_DIR, "skills.json")
 SYNONYMS_FILE = os.path.join(DATA_DIR, "synonyms.json")
 
-URL_REGEX = re.compile(r'https?://[^\s]+|www\.[^\s]+|[a-zA-Z0-9-]+\.(?:com|org|io|dev|net|edu|co|ai)(?:/[^\s]*)?', re.IGNORECASE)
+URL_REGEX = re.compile(
+    r'https?://[^\s]+|www\.[^\s]+|(?:github\.com|linkedin\.com|gitlab\.com|bitbucket\.org|[a-zA-Z0-9-]+\.(?:com|org|io|edu|gov))(?:/[^\s]*)?',
+    re.IGNORECASE
+)
 EMAIL_REGEX = re.compile(r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+')
 
 def strip_urls_and_emails(text: str) -> str:
