@@ -16,12 +16,18 @@ This document tracks implementation status across the 7 build phases defined in 
   - Vite dev proxy configured for `/api` routing.
   - Automated Supertest test suite using `mongodb-memory-server` for deterministic testing.
 
-- [ ] **Phase 2: NLP Service (Days 2 to 3)**
-  - *Note*: Python 3.11 or 3.12 with a dedicated virtual environment (`venv`) is required for this phase, as Python 3.14 on Windows may lack precompiled binary wheels for dependencies such as `PyMuPDF`, `torch`, and `spaCy`.
-  - FastAPI service with `/health`, `/parse`, and `/analyze`.
-  - Multi-format extraction (PDF, DOCX, TXT) with block sorting.
-  - Skill dictionary (`skills.json` 300+ entries) and synonym mapping (`synonyms.json`).
-  - Synthetic test resumes in `samples/`.
+- [x] **Phase 2: NLP Service (Days 2 to 3)**
+  - Dedicated virtual environment configured in `nlp-service/.venv` using Python 3.12 (`Python 3.12.10`).
+  - FastAPI internal microservice implementing `/health` (public), `/parse`, and `/analyze`.
+  - Cryptographic key authentication with `secrets.compare_digest` enforcing `X-NLP-Service-Key` header (returns 401 if missing/invalid).
+  - Hardened server defaults: 127.0.0.1 binding, no browser CORS, `/docs` and `/openapi.json` disabled in production mode.
+  - Multi-format extraction with file signature validation (%PDF, PK..) and 5 MB limit. Graceful error handling for corrupt files (`CORRUPT_FILE`) and scanned documents without text (`NO_TEXT_FOUND`).
+  - Column-aware PDF text block ordering ensuring multi-column layout headings precede their respective contents.
+  - Skill normalization preserving `+ # . /` (C++, C#, node.js, CI/CD, .NET) with exact regex boundary lookaround logic.
+  - Comprehensive `skills.json` with 300+ skills and `synonyms.json` mapping. Ambiguous term rules applied (common words like go, r, c, excel, express require skills section or co-occurring technical skill).
+  - 6-point completeness score & checklist calculation with template suggestions reminding candidates to add only genuine experience.
+  - 10 synthetic resumes created in `samples/` with `samples/expected.json` ground truth.
+  - 21 pytest automated tests passing with $\ge 90\%$ recall on all samples and trap protections (JavaScript cannot trigger Java).
 
 - [ ] **Phase 3: Candidate Flow (Days 4 to 5)**
   - Resume upload and target role analysis.

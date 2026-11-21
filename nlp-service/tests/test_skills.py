@@ -1,0 +1,80 @@
+import pytest
+from app.core.skill_detector import detector
+
+def test_skill_boundary_edge_cases():
+    """
+    Tests exact boundary conditions required by build spec:
+    - "I know Python." -> detects python
+    - "Python/Django" -> detects python, django
+    - "(Java)" -> detects java
+    - "C++, C#" -> detects c++, c#
+    - "node.js" -> detects node.js
+    """
+    text = "I know Python. Also build with Python/Django. Familiar with (Java). Developed in C++, C# and node.js."
+    detected = detector.detect_skills(text)
+
+    assert "python" in detected
+    assert "django" in detected
+    assert "java" in detected
+    assert "c++" in detected
+    assert "c#" in detected
+    assert "node.js" in detected
+
+def test_java_versus_javascript_trap():
+    """Trap check: A text that mentions Javascript must NOT detect Java."""
+    text = "Built interactive web applications using Javascript and React."
+    detected = detector.detect_skills(text)
+
+    assert "javascript" in detected
+    assert "react" in detected
+    assert "java" not in detected, "Word boundary failed: 'java' was erroneously matched inside 'javascript'"
+
+def test_c_versus_cpp_and_csharp():
+    """C must not match inside C++ or C# unless standalone."""
+    text_cpp = "Experienced C++ and C# developer."
+    detected = detector.detect_skills(text_cpp)
+    assert "c++" in detected
+    assert "c#" in detected
+    assert "c" not in detected, "'c' was erroneously matched inside 'c++' or 'c#'"
+
+def test_ambiguous_terms_rules():
+    """
+    Ambiguous terms count ONLY if:
+    1. Inside detected skills section, OR
+    2. On a line with another non-ambiguous technical skill (soft skills do not count).
+    """
+    # Negative case: "excel in teamwork" has ambiguous 'excel' with soft skill 'teamwork'
+    neg_text = "I always strive to excel in teamwork and leadership."
+    neg_detected = detector.detect_skills(neg_text)
+    assert "excel" not in neg_detected, "'excel' should not be detected when used as an English verb"
+    assert "teamwork" in neg_detected
+
+    # Positive case A: On line with another non-ambiguous technical skill (SQL)
+    pos_line_text = "Used Excel and SQL for reporting and data analysis."
+    pos_detected = detector.detect_skills(pos_line_text)
+    assert "excel" in pos_detected, "'excel' should be detected when accompanied by SQL on the same line"
+    assert "sql" in pos_detected
+
+    # Positive case B: In dedicated skills section
+    skills_sec_text = "Go, R, C, TypeScript, PostgreSQL"
+    detected_in_sec = detector.detect_skills(skills_sec_text, skills_section_text=skills_sec_text)
+    assert "go" in detected_in_sec
+    assert "r" in detected_in_sec
+    assert "c" in detected_in_sec
+    assert "typescript" in detected_in_sec
+
+def test_synonyms_mapping():
+    """Verifies that synonym terms map to their canonical skills."""
+    text = "Experience with ML, k8s orchestration, postgres databases, and golang microservices."
+    detected = detector.detect_skills(text)
+
+    assert "machine learning" in detected
+    assert "kubernetes" in detected
+    assert "postgresql" in detected
+    assert "go" in detected
+
+def test_case_insensitivity():
+    text = "Skilled in PYTHON, PyThOn, and python."
+    detected = detector.detect_skills(text)
+    assert detected.count("python") == 1
+

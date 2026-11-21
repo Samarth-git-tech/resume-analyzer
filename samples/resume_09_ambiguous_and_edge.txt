@@ -1,0 +1,23 @@
+Jordan Blake
+Email: jordan.blake@example.com | Phone: 555-010-0909
+GitHub: https://github.com/jordanblake
+
+Summary
+Software developer with multifaceted technical skills.
+I know Python. I also build web applications with Python/Django.
+Proficient in (Java) programming and object-oriented architecture.
+Experienced with C++, C# and modern node.js microservices.
+Used Excel and SQL for reporting and business intelligence metrics.
+
+Skills
+Go, R, C, TypeScript, PostgreSQL
+
+Experience
+Software Engineer - Polyglot Systems (2022 - Present)
+- Developed backend microservices using Node.js, C#, and Go.
+- Maintained data analytics pipelines with R and PostgreSQL.
+- Note: excel in teamwork and dedication (this phrase should NOT trigger Excel).
+- Mentioned Javascript frontend integration without using Java standalone here.
+
+Education
+B.S. in Computer Science - City University (2018 - 2022)

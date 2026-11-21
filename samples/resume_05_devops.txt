@@ -1,0 +1,18 @@
+Priya Sharma
+Email: priya.sharma@example.com | Phone: 555-010-0505
+LinkedIn: https://linkedin.com/in/priyasharma-devops
+
+Summary
+Senior DevOps Engineer with extensive experience in cloud architecture, CI/CD automation, and container orchestration.
+
+Skills
+Docker, Kubernetes, AWS, Terraform, Ansible, Linux, Bash, CI/CD, Helm, Prometheus, Grafana
+
+Experience
+Lead Cloud Engineer - NextGen Cloud Partners (2020 - Present)
+- Automated AWS multi-region infrastructure using Terraform and Ansible.
+- Managed Kubernetes clusters, Helm charts, and Prometheus monitoring.
+- Built zero-downtime CI/CD deployment pipelines for containerized microservices.
+
+Education
+B.S. in Information Technology - Texas State University (2016 - 2020)

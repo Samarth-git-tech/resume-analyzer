@@ -1,0 +1,111 @@
+{
+  "resume_01_frontend.pdf": [
+    "react",
+    "typescript",
+    "javascript",
+    "html5",
+    "css3",
+    "tailwind css",
+    "jest",
+    "websockets",
+    "cypress"
+  ],
+  "resume_02_backend_twocolumn.pdf": [
+    "java",
+    "spring boot",
+    "spring",
+    "postgresql",
+    "mysql",
+    "redis",
+    "docker",
+    "kubernetes",
+    "aws",
+    "kafka",
+    "grpc",
+    "ci/cd",
+    "git",
+    "linux"
+  ],
+  "resume_03_fullstack.docx": [
+    "c#",
+    ".net core",
+    "asp.net",
+    "node.js",
+    "express",
+    "typescript",
+    "react",
+    "postgresql",
+    "mongodb",
+    "docker",
+    "git"
+  ],
+  "resume_04_data_ml.docx": [
+    "python",
+    "machine learning",
+    "deep learning",
+    "pytorch",
+    "tensorflow",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "sql",
+    "nlp",
+    "transformers"
+  ],
+  "resume_05_devops.txt": [
+    "docker",
+    "kubernetes",
+    "aws",
+    "terraform",
+    "ansible",
+    "linux",
+    "bash",
+    "ci/cd",
+    "helm",
+    "prometheus",
+    "grafana"
+  ],
+  "resume_06_qa_engineer.pdf": [
+    "selenium",
+    "cypress",
+    "pytest",
+    "postman",
+    "python",
+    "test automation",
+    "quality assurance",
+    "tdd"
+  ],
+  "resume_07_mobile_dev.docx": [
+    "swift",
+    "kotlin",
+    "flutter",
+    "react native",
+    "rest api",
+    "git",
+    "ui/ux"
+  ],
+  "resume_08_cybersecurity.txt": [
+    "linux",
+    "python",
+    "bash",
+    "splunk",
+    "docker",
+    "git"
+  ],
+  "resume_09_ambiguous_and_edge.txt": [
+    "python",
+    "django",
+    "java",
+    "c++",
+    "c#",
+    "node.js",
+    "excel",
+    "sql",
+    "go",
+    "r",
+    "c",
+    "typescript",
+    "postgresql",
+    "javascript"
+  ]
+}

@@ -1,0 +1,17 @@
+Tariq Al-Mansoor
+Email: tariq.almansoor@example.com | Phone: 555-010-0808
+LinkedIn: https://linkedin.com/in/tariqalmansoor-sec
+
+Summary
+Cybersecurity Specialist focused on threat detection, vulnerability assessment, and security automation.
+
+Skills
+Linux, Python, Bash, SIEM, Splunk, Wireshark, Penetration Testing, Docker, Git
+
+Experience
+Information Security Analyst - CyberGuard Solutions (2021 - Present)
+- Monitored security telemetry using Splunk SIEM and Wireshark traffic analysis.
+- Automated incident response playbooks with Python and Bash scripts on Linux environments.
+
+Education
+B.S. in Cybersecurity - National Cyber Institute (2017 - 2021)
