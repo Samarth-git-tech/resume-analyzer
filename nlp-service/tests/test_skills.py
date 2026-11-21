@@ -78,3 +78,39 @@ def test_case_insensitivity():
     detected = detector.detect_skills(text)
     assert detected.count("python") == 1
 
+def test_ignore_urls_and_emails_in_skill_matching():
+    """
+    A GitHub link in the contact line does not detect 'github',
+    while 'Git and GitHub' in the Skills section does.
+    """
+    # Case A: GitHub link only in contact line
+    contact_only_text = """
+    Bob Martin
+    Email: bob.martin@github.com | Profile: https://github.com/bobmartin
+    Summary: Software developer.
+    Skills
+    Python, SQL, Docker
+    """
+    detected_contact = detector.detect_skills(
+        contact_only_text,
+        skills_section_text="Python, SQL, Docker"
+    )
+    assert "github" not in detected_contact, "'github' should not be detected from a URL or email address"
+    assert "python" in detected_contact
+    assert "sql" in detected_contact
+    assert "docker" in detected_contact
+
+    # Case B: 'Git and GitHub' in Skills section
+    skills_section_text = """
+    Bob Martin
+    Email: bob.martin@example.com | Profile: https://example.com/bob
+    Skills
+    Git and GitHub, Python, SQL
+    """
+    detected_skills = detector.detect_skills(
+        skills_section_text,
+        skills_section_text="Git and GitHub, Python, SQL"
+    )
+    assert "github" in detected_skills
+    assert "git" in detected_skills
+

@@ -7,6 +7,18 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 SKILLS_FILE = os.path.join(DATA_DIR, "skills.json")
 SYNONYMS_FILE = os.path.join(DATA_DIR, "synonyms.json")
 
+URL_REGEX = re.compile(r'https?://[^\s]+|www\.[^\s]+|[a-zA-Z0-9-]+\.(?:com|org|io|dev|net|edu|co|ai)(?:/[^\s]*)?', re.IGNORECASE)
+EMAIL_REGEX = re.compile(r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+')
+
+def strip_urls_and_emails(text: str) -> str:
+    """
+    Strips URLs and email addresses before skill matching so domain names
+    and paths do not trigger false positive skill detections.
+    """
+    no_urls = URL_REGEX.sub(' ', text)
+    no_emails = EMAIL_REGEX.sub(' ', no_urls)
+    return no_emails
+
 class SkillDetector:
     def __init__(self):
         self.skills: List[Dict] = []
@@ -59,11 +71,15 @@ class SkillDetector:
     def detect_skills(self, text: str, skills_section_text: str = "") -> List[str]:
         """
         Detects skills from raw text.
+        Strips URLs and emails first to avoid false-positive domain/handle matches.
         Ambiguous skills are counted ONLY if:
         1. They occur inside the skills_section_text, OR
         2. They occur on a line that contains at least one other non-ambiguous technical skill.
         """
-        lines = text.splitlines()
+        clean_text = strip_urls_and_emails(text)
+        clean_skills_section = strip_urls_and_emails(skills_section_text) if skills_section_text else ""
+
+        lines = clean_text.splitlines()
         detected_canonical: Set[str] = set()
 
         # Step 1: Detect non-ambiguous skills per line and across entire text
@@ -85,9 +101,9 @@ class SkillDetector:
 
         # Step 2: Resolve ambiguous skills
         # Case A: inside skills section
-        if skills_section_text:
+        if clean_skills_section:
             for canonical, pattern, is_ambiguous in self.patterns:
-                if is_ambiguous and pattern.search(skills_section_text):
+                if is_ambiguous and pattern.search(clean_skills_section):
                     detected_canonical.add(canonical)
 
         # Case B: On a line with another non-ambiguous technical skill
