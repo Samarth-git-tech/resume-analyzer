@@ -1,0 +1,63 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { PublicLayout } from '@/layouts/PublicLayout';
+import { CandidateLayout } from '@/layouts/CandidateLayout';
+import { CompanyLayout } from '@/layouts/CompanyLayout';
+import { AdminLayout } from '@/layouts/AdminLayout';
+import { ProtectedRoute } from '@/components/ProtectedRoute';
+
+import { LandingPage } from '@/pages/LandingPage';
+import { LoginPage } from '@/pages/LoginPage';
+import { RegisterPage } from '@/pages/RegisterPage';
+import { CandidateDashboard } from '@/pages/candidate/Dashboard';
+import { CompanyDashboard } from '@/pages/company/Dashboard';
+import { AdminDashboard } from '@/pages/admin/Dashboard';
+import { UnauthorizedPage } from '@/pages/UnauthorizedPage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+
+export const App: React.FC = () => {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Public Routes */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/unauthorized" element={<UnauthorizedPage />} />
+        </Route>
+
+        {/* Candidate Protected Portal */}
+        <Route element={<ProtectedRoute allowedRoles={['candidate']} />}>
+          <Route element={<CandidateLayout />}>
+            <Route path="/candidate/dashboard" element={<CandidateDashboard />} />
+            <Route path="/candidate" element={<Navigate to="/candidate/dashboard" replace />} />
+          </Route>
+        </Route>
+
+        {/* Company Protected Portal */}
+        <Route element={<ProtectedRoute allowedRoles={['company']} />}>
+          <Route element={<CompanyLayout />}>
+            <Route path="/company/dashboard" element={<CompanyDashboard />} />
+            <Route path="/company" element={<Navigate to="/company/dashboard" replace />} />
+          </Route>
+        </Route>
+
+        {/* Admin Protected Portal */}
+        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+          <Route element={<AdminLayout />}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+          </Route>
+        </Route>
+
+        {/* 404 Fallback */}
+        <Route element={<PublicLayout />}>
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+};
+export default App;
+
