@@ -58,3 +58,34 @@ def test_incomplete_resume_score():
     assert any("Summary" in item for item in result["missing_items"])
     assert any("link" in item.lower() for item in result["missing_items"])
 
+def test_skills_point_requires_skills_section():
+    """
+    The skills point must be awarded only when a Skills section exists and contains text,
+    not when skills are detected elsewhere in the resume.
+    """
+    text = """
+    Alice Walker
+    Email: alice.walker@example.com | Phone: 555-010-9999 | LinkedIn: https://linkedin.com/in/alicewalker
+
+    Summary
+    Passionate software developer proficient in Python and React with 3 years of experience.
+
+    Experience
+    Software Engineer at Tech Innovations (2021 - Present)
+    Built web applications using Python.
+
+    Education
+    B.S. in Computer Science, State College
+    """
+    sections = detect_sections(text)
+    skills = ["python", "react"]
+
+    # Verify skills section is absent
+    assert sections["flags"]["has_skills"] is False
+
+    result = calculate_completeness(text, sections["flags"], skills)
+    assert result["checklist"]["skills"] is False
+    assert "Skills section listing your technologies" in result["missing_items"]
+    assert result["points"] == 5
+    assert result["score_percent"] == round((5 / 6.0) * 100.0, 1)
+

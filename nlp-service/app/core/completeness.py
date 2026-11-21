@@ -20,7 +20,7 @@ def calculate_completeness(text: str, section_flags: Dict[str, bool], detected_s
     has_contact = has_email or has_phone
 
     has_summary = section_flags.get("has_summary", False)
-    has_skills = section_flags.get("has_skills", False) or len(detected_skills) > 0
+    has_skills = section_flags.get("has_skills", False)
     has_education = section_flags.get("has_education", False)
     has_exp_or_proj = section_flags.get("has_experience", False) or section_flags.get("has_projects", False)
     has_links = bool(LINK_REGEX.search(text))
@@ -40,7 +40,7 @@ def calculate_completeness(text: str, section_flags: Dict[str, bool], detected_s
     if not has_summary:
         missing_items.append("Summary or Career Objective section")
     if not has_skills:
-        missing_items.append("Skills section listing technical proficiencies")
+        missing_items.append("Skills section listing your technologies")
     if not has_education:
         missing_items.append("Education section highlighting academic background")
     if not has_exp_or_proj:
