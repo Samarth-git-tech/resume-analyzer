@@ -1,0 +1,35 @@
+{
+  "roles": [
+    {
+      "id": "python-developer-intern",
+      "name": "Python Developer Intern",
+      "skills": ["python", "git", "sql", "django", "flask", "linux", "rest api", "unit testing"]
+    },
+    {
+      "id": "frontend-developer",
+      "name": "Frontend Developer",
+      "skills": ["react", "typescript", "javascript", "html5", "css3", "tailwind css", "jest", "responsive design", "rest api", "git"]
+    },
+    {
+      "id": "backend-developer",
+      "name": "Backend Developer",
+      "skills": ["java", "spring boot", "postgresql", "docker", "microservices", "rest api", "redis", "git", "unit testing", "ci/cd"]
+    },
+    {
+      "id": "data-analyst",
+      "name": "Data Analyst",
+      "skills": ["python", "sql", "excel", "pandas", "numpy", "tableau", "power bi", "statistics", "data analysis"]
+    },
+    {
+      "id": "devops-engineer",
+      "name": "DevOps Engineer",
+      "skills": ["docker", "kubernetes", "aws", "terraform", "ci/cd", "linux", "bash", "helm", "git", "prometheus"]
+    },
+    {
+      "id": "full-stack-developer",
+      "name": "Full Stack Developer",
+      "skills": ["typescript", "react", "node.js", "postgresql", "docker", "rest api", "html5", "css3", "git", "ci/cd"]
+    }
+  ]
+}
+
