@@ -132,3 +132,19 @@ def test_concept_terms_detection():
     for c in concepts:
         assert c in detected, f"Concept term '{c}' was not detected"
 
+def test_git_and_bash_not_ambiguous():
+    """
+    Git and Bash are core non-ambiguous skills.
+    'Pushed code to Git daily' in an Experience section detects git
+    with no other tech term on the line.
+    """
+    text = (
+        "Experience\n"
+        "Software Engineer at Acme (2022 - Present)\n"
+        "Pushed code to Git daily and managed pull requests.\n"
+        "Wrote automation scripts using Bash for server maintenance.\n"
+    )
+    detected = detector.detect_skills(text)
+    assert "git" in detected, "'git' should be detected even without other tech terms on the line"
+    assert "bash" in detected, "'bash' should be detected even without other tech terms on the line"
+
