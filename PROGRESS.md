@@ -29,7 +29,7 @@ This document tracks implementation status across the 7 build phases defined in 
   - 10 synthetic resumes created in `samples/` with `samples/expected.json` ground truth.
   - 21 pytest automated tests passing with $\ge 90\%$ recall on all samples and trap protections (JavaScript cannot trigger Java).
 
-- [ ] **Phase 3: Candidate Flow (Days 4 to 5)** (code written; tick this box after `npm test` and the manual test pass locally)
+- [x] **Phase 3: Candidate Flow (Days 4 to 5)** (code written; tick this box after `npm test` and the manual test pass locally)
   - Resume upload and target role analysis.
   - Role requirement sets (`GET /roles`).
   - Score gauges, skill-gap visualization, and PDF generation with PDFKit.
