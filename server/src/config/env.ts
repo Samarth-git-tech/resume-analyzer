@@ -15,6 +15,7 @@ const envSchema = z.object({
   ADMIN_PASSWORD: z.string().min(8).default('AdminPassword123!'),
   NLP_SERVICE_URL: z.string().default('http://localhost:8000'),
   NLP_SERVICE_KEY: z.string().default('local_nlp_service_internal_secret_key'),
+  UPLOAD_DIR: z.string().default('./uploads'),
 });
 
 const parsed = envSchema.safeParse(process.env);

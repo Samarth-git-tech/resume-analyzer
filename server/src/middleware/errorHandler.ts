@@ -28,6 +28,16 @@ export const errorHandler = (
     return;
   }
 
+  // Multer errors (file too large, too many files, unexpected field)
+  if (err?.name === 'MulterError') {
+    const tooLarge = err.code === 'LIMIT_FILE_SIZE';
+    res.status(tooLarge ? 413 : 400).json({
+      error: tooLarge ? 'File exceeds the 5 MB limit.' : 'Invalid upload. Send a single file in the "file" field.',
+      code: tooLarge ? 'FILE_TOO_LARGE' : 'INVALID_UPLOAD',
+    });
+    return;
+  }
+
   const statusCode = err?.statusCode || 500;
   const message = err?.message || 'Internal server error';
 
@@ -36,7 +46,8 @@ export const errorHandler = (
   }
 
   res.status(statusCode).json({
-    error: message,
+    error: statusCode === 500 && process.env.NODE_ENV === 'production' ? 'Internal server error' : message,
+    ...(err?.code && typeof err.code === 'string' && err.name === 'HttpError' ? { code: err.code } : {}),
     ...(process.env.NODE_ENV === 'development' ? { stack: err?.stack } : {}),
   });
 };

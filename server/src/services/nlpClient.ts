@@ -1,106 +1,106 @@
 import { env } from '../config/env';
+import { HttpError } from '../utils/httpError';
 
 export interface ParseResult {
-  text: string;
-  word_count: number;
-  char_count: number;
+  cleanedText: string;
+  detectedSkills: string[];
+  sections: Record<string, string>;
+  completenessScore: number;
 }
 
 export interface AnalyzeResult {
-  detected_skills: string[];
-  matched_skills: string[];
-  missing_skills: string[];
-  coverage_percent: number;
-  completeness_score: number;
-  completeness_details: Record<string, boolean>;
+  matchedSkills: string[];
+  missingSkills: string[];
+  coveragePercent: number;
+  completenessScore: number;
   suggestions: string[];
 }
 
-class NlpServiceError extends Error {
-  constructor(
-    message: string,
-    public readonly code: string,
-    public readonly httpStatus: number
-  ) {
-    super(message);
-    this.name = 'NlpServiceError';
-  }
-}
+const TIMEOUT_MS = 30_000;
 
-function mapNlpError(code: string | undefined, detail: string): NlpServiceError {
+/** Map an NLP service error code to a client-safe error. NLP URL/key never leak. */
+function mapNlpError(code: string | undefined, detail: string): HttpError {
   switch (code) {
     case 'NO_TEXT_FOUND':
+      return new HttpError(422, 'No readable text found. Scanned or image-only resumes are not supported; please upload a text-based file.', code);
     case 'CORRUPT_FILE':
-      return new NlpServiceError(detail || 'File has no extractable text or is corrupt', code, 422);
+      return new HttpError(422, 'This file looks corrupt or unreadable.', code);
+    case 'EMPTY_FILE':
+      return new HttpError(422, 'The uploaded file is empty.', code);
     case 'INVALID_FILE_TYPE':
-      return new NlpServiceError(detail || 'Invalid file type', code, 415);
+      return new HttpError(415, 'Unsupported or unrecognized file format.', code);
     case 'FILE_TOO_LARGE':
-      return new NlpServiceError(detail || 'File exceeds size limit', code, 413);
+      return new HttpError(413, 'File exceeds the 5 MB limit.', code);
     default:
-      return new NlpServiceError(detail || 'NLP service error', code ?? 'NLP_ERROR', 422);
+      return new HttpError(422, detail ? 'The resume could not be processed.' : 'The resume could not be processed.', code ?? 'NLP_ERROR');
   }
 }
 
-async function fetchNlp(path: string, body: unknown): Promise<unknown> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30_000);
+const unavailable = () => new HttpError(503, 'Resume analysis is temporarily unavailable. Please try again shortly.', 'SERVICE_UNAVAILABLE');
 
+async function callNlp(path: string, init: { body: FormData | string; headers?: Record<string, string> }): Promise<Record<string, any>> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let res: Response;
   try {
     res = await fetch(`${env.NLP_SERVICE_URL}${path}`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-NLP-Service-Key': env.NLP_SERVICE_KEY,
-      },
-      body: JSON.stringify(body),
+      headers: { 'X-NLP-Service-Key': env.NLP_SERVICE_KEY, ...(init.headers ?? {}) },
+      body: init.body,
       signal: controller.signal,
     });
-  } catch (err: unknown) {
-    clearTimeout(timer);
-    const isAbort = err instanceof Error && err.name === 'AbortError';
-    const isConnect = err instanceof Error && ('code' in err ? (err as NodeJS.ErrnoException).code === 'ECONNREFUSED' : false);
-    if (isAbort || isConnect) {
-      throw new NlpServiceError('NLP service is unavailable', 'SERVICE_UNAVAILABLE', 503);
-    }
-    throw new NlpServiceError('Failed to reach NLP service', 'SERVICE_UNAVAILABLE', 503);
+  } catch (err) {
+    console.warn('[nlp] unreachable:', err instanceof Error ? err.message : err);
+    throw unavailable();
   } finally {
     clearTimeout(timer);
   }
 
-  const json = (await res.json()) as Record<string, unknown>;
-
-  if (!res.ok) {
-    const code = typeof json['error_code'] === 'string' ? json['error_code'] : undefined;
-    const detail = typeof json['detail'] === 'string' ? json['detail'] : String(res.status);
-    throw mapNlpError(code, detail);
+  let json: Record<string, any> = {};
+  try {
+    json = (await res.json()) as Record<string, any>;
+  } catch {
+    if (res.ok) throw unavailable();
   }
 
+  if (!res.ok) {
+    // 401/403 from the service means our own key is wrong: that is our fault, not the user's.
+    if (res.status === 401 || res.status === 403 || res.status >= 500) {
+      console.warn('[nlp] service error', res.status, JSON.stringify(json).slice(0, 300));
+      throw unavailable();
+    }
+    const code = typeof json.error === 'string' ? json.error : undefined;
+    const detail = typeof json.detail === 'string' ? json.detail : '';
+    console.warn('[nlp] rejected', res.status, JSON.stringify(json).slice(0, 400));
+    throw mapNlpError(code, detail);
+  }
   return json;
 }
 
+/** POST /parse is multipart: field name "file". */
 export async function parseResume(buffer: Buffer, filename: string): Promise<ParseResult> {
-  const base64 = buffer.toString('base64');
-  const result = await fetchNlp('/parse', { file_b64: base64, filename }) as Record<string, unknown>;
+  const form = new FormData();
+  form.append('file', new Blob([new Uint8Array(buffer)]), filename);
+  const j = await callNlp('/parse', { body: form });
   return {
-    text: result['text'] as string,
-    word_count: result['word_count'] as number,
-    char_count: result['char_count'] as number,
+    cleanedText: String(j.cleaned_text ?? ''),
+    detectedSkills: Array.isArray(j.detected_skills) ? j.detected_skills : [],
+    sections: j.sections ?? {},
+    completenessScore: Number(j.completeness?.score_percent ?? 0),
   };
 }
 
+/** POST /analyze is JSON. */
 export async function analyzeResume(text: string, requiredSkills: string[]): Promise<AnalyzeResult> {
-  const result = await fetchNlp('/analyze', { text, required_skills: requiredSkills }) as Record<string, unknown>;
+  const j = await callNlp('/analyze', {
+    body: JSON.stringify({ text, required_skills: requiredSkills }),
+    headers: { 'Content-Type': 'application/json' },
+  });
   return {
-    detected_skills: result['detected_skills'] as string[],
-    matched_skills: result['matched_skills'] as string[],
-    missing_skills: result['missing_skills'] as string[],
-    coverage_percent: result['coverage_percent'] as number,
-    completeness_score: result['completeness_score'] as number,
-    completeness_details: result['completeness_details'] as Record<string, boolean>,
-    suggestions: result['suggestions'] as string[],
+    matchedSkills: j.matched_skills ?? [],
+    missingSkills: j.missing_skills ?? [],
+    coveragePercent: Number(j.coverage_percent ?? 0),
+    completenessScore: Number(j.completeness_score ?? 0),
+    suggestions: j.suggestions ?? [],
   };
 }
-
-export { NlpServiceError };
-

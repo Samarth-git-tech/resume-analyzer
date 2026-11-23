@@ -47,8 +47,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/nlp-service/lib/
+/nlp-service/lib64/
 parts/
 sdist/
 var/
@@ -75,3 +75,5 @@ Thumbs.db
 # Docker volumes / storage
 docker_data/
 
+
+server/uploads/

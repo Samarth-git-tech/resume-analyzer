@@ -31,7 +31,19 @@ const ResumeSchema = new Schema<IResume>(
       grantedAt: { type: Date },
     },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    toJSON: {
+      // Defence in depth: raw text, sections and the on-disk name never leave the API.
+      transform(_doc, ret: Record<string, unknown>) {
+        delete ret.rawText;
+        delete ret.sections;
+        delete ret.storedName;
+        delete ret.__v;
+        return ret;
+      },
+    },
+  }
 );
 
 export const Resume = mongoose.model<IResume>('Resume', ResumeSchema);

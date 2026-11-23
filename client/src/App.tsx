@@ -10,6 +10,8 @@ import { LandingPage } from '@/pages/LandingPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
 import { CandidateDashboard } from '@/pages/candidate/Dashboard';
+import { NewAnalysisPage } from '@/pages/candidate/NewAnalysisPage';
+import { ReportPage } from '@/pages/candidate/ReportPage';
 import { CompanyDashboard } from '@/pages/company/Dashboard';
 import { AdminDashboard } from '@/pages/admin/Dashboard';
 import { UnauthorizedPage } from '@/pages/UnauthorizedPage';
@@ -31,6 +33,8 @@ export const App: React.FC = () => {
         <Route element={<ProtectedRoute allowedRoles={['candidate']} />}>
           <Route element={<CandidateLayout />}>
             <Route path="/candidate/dashboard" element={<CandidateDashboard />} />
+            <Route path="/candidate/analyses/new" element={<NewAnalysisPage />} />
+            <Route path="/candidate/analyses/:id" element={<ReportPage />} />
             <Route path="/candidate" element={<Navigate to="/candidate/dashboard" replace />} />
           </Route>
         </Route>

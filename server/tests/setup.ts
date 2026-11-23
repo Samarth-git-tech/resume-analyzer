@@ -2,6 +2,15 @@ import { beforeAll, afterAll, afterEach } from 'vitest';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 
+import os from 'os';
+import path from 'path';
+import fs from 'fs';
+
+// Module-level so these exist before any test file imports src/config/env.
+process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET ??= 'testjwtsecretsupersecureatleast32charslong!!';
+process.env.UPLOAD_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'ra-uploads-'));
+
 let mongoServer: MongoMemoryServer;
 
 beforeAll(async () => {

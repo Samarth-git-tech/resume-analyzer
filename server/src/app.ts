@@ -6,6 +6,9 @@ import rateLimit from 'express-rate-limit';
 import { env } from './config/env';
 import authRoutes from './routes/auth';
 import healthRoutes from './routes/health';
+import roleRoutes from './routes/roles';
+import resumeRoutes from './routes/resumes';
+import analysisRoutes from './routes/analyses';
 import { errorHandler } from './middleware/errorHandler';
 
 export const createApp = (): Express => {
@@ -47,6 +50,11 @@ export const createApp = (): Express => {
     message: { error: 'Too many authentication attempts, please try again later' },
   });
 
+  app.use('/api', (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
+
   app.use('/api', apiLimiter);
   app.use('/api/auth/login', authLimiter);
   app.use('/api/auth/register', authLimiter);
@@ -54,6 +62,9 @@ export const createApp = (): Express => {
   // Mount API Routes
   app.use('/api', healthRoutes);
   app.use('/api/auth', authRoutes);
+  app.use('/api/roles', roleRoutes);
+  app.use('/api/resumes', resumeRoutes);
+  app.use('/api/analyses', analysisRoutes);
 
   // Global Error Handler
   app.use(errorHandler);
