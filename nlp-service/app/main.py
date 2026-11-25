@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from app.config import settings
-from app.routers import health, parse, analyze
+from app.routers import health, parse, analyze, classify
 
 app = FastAPI(
     title="Resume Analyzer NLP Microservice",
@@ -16,6 +16,7 @@ app = FastAPI(
 app.include_router(health.router)
 app.include_router(parse.router)
 app.include_router(analyze.router)
+app.include_router(classify.router)
 
 if __name__ == "__main__":
     import uvicorn
