@@ -1,0 +1,196 @@
+{
+  "domains": {
+    "Frontend": {
+      "description": "Frontend software engineer building interactive, responsive web user interfaces and single-page applications using HTML, CSS, JavaScript, TypeScript, and modern client-side frameworks like React, Vue, or Angular.",
+      "keywords": {
+        "react": 3,
+        "javascript": 3,
+        "typescript": 3,
+        "html5": 3,
+        "css3": 3,
+        "tailwind css": 2,
+        "responsive design": 2,
+        "next.js": 2,
+        "angular": 1,
+        "vue.js": 1,
+        "sass": 1,
+        "svelte": 1,
+        "material ui": 1,
+        "styled-components": 1
+      }
+    },
+    "Backend": {
+      "description": "Backend software engineer designing scalable server-side APIs, microservices, distributed systems, and relational or NoSQL databases with Python, Java, Go, Node.js, or C#.",
+      "keywords": {
+        "rest api": 3,
+        "microservices": 3,
+        "postgresql": 3,
+        "redis": 2,
+        "sql": 2,
+        "api design": 2,
+        "python": 2,
+        "java": 2,
+        "node.js": 2,
+        "spring boot": 1,
+        "django": 1,
+        "fastapi": 1,
+        "mysql": 1,
+        "mongodb": 1,
+        "kafka": 1
+      }
+    },
+    "Full Stack": {
+      "description": "Full stack software engineer developing end-to-end web applications across both client-side frontend interfaces and server-side backend APIs, databases, and cloud deployments.",
+      "keywords": {
+        "react": 3,
+        "node.js": 3,
+        "typescript": 2,
+        "javascript": 2,
+        "html5": 2,
+        "css3": 2,
+        "express": 2,
+        "next.js": 2,
+        "rest api": 2,
+        "postgresql": 2,
+        "mongodb": 2,
+        "python": 1,
+        "docker": 1,
+        "git": 1
+      }
+    },
+    "Data Science and ML": {
+      "description": "Data scientist and machine learning engineer building predictive models, deep learning neural networks, natural language processing, and computer vision pipelines in Python.",
+      "keywords": {
+        "python": 3,
+        "machine learning": 3,
+        "deep learning": 3,
+        "scikit-learn": 3,
+        "pytorch": 2,
+        "tensorflow": 2,
+        "pandas": 2,
+        "numpy": 2,
+        "nlp": 2,
+        "transformers": 1,
+        "llm": 1,
+        "computer vision": 1,
+        "xgboost": 1,
+        "mlops": 1,
+        "keras": 1
+      }
+    },
+    "Data Analyst": {
+      "description": "Data analyst transforming business datasets with SQL, Excel, Python, statistics, and BI visualization tools like Tableau and Power BI to build dashboards and actionable insights.",
+      "keywords": {
+        "sql": 3,
+        "data analysis": 3,
+        "excel": 3,
+        "tableau": 2,
+        "power bi": 2,
+        "statistics": 2,
+        "pandas": 2,
+        "python": 2,
+        "data modeling": 2,
+        "etl": 2,
+        "bigquery": 1,
+        "snowflake": 1,
+        "looker": 1,
+        "matplotlib": 1
+      }
+    },
+    "DevOps and Cloud": {
+      "description": "DevOps and cloud infrastructure engineer automating CI/CD deployment pipelines, container orchestration with Docker and Kubernetes, infrastructure as code, and production monitoring on AWS, Azure, or GCP.",
+      "keywords": {
+        "docker": 3,
+        "kubernetes": 3,
+        "ci/cd": 3,
+        "aws": 3,
+        "terraform": 3,
+        "linux": 2,
+        "ansible": 2,
+        "github actions": 2,
+        "bash": 2,
+        "jenkins": 1,
+        "helm": 1,
+        "prometheus": 1,
+        "grafana": 1,
+        "azure": 1,
+        "gcp": 1
+      }
+    },
+    "Mobile": {
+      "description": "Mobile application developer building native iOS and Android apps as well as cross-platform mobile experiences using Swift, Kotlin, Flutter, and React Native.",
+      "keywords": {
+        "swift": 3,
+        "kotlin": 3,
+        "flutter": 3,
+        "react native": 3,
+        "mobile": 3,
+        "ios": 2,
+        "android": 2,
+        "dart": 2,
+        "firebase": 2,
+        "objective-c": 1,
+        "ionic": 1,
+        "rest api": 1,
+        "git": 1
+      }
+    },
+    "QA and Testing": {
+      "description": "Quality assurance and test automation engineer designing unit, integration, API, performance, and end-to-end automated test suites using Selenium, Playwright, Cypress, and Pytest.",
+      "keywords": {
+        "quality assurance": 3,
+        "test automation": 3,
+        "selenium": 3,
+        "cypress": 2,
+        "playwright": 2,
+        "pytest": 2,
+        "regression testing": 2,
+        "end-to-end testing": 2,
+        "integration testing": 2,
+        "unit testing": 2,
+        "postman": 2,
+        "jmeter": 1,
+        "tdd": 1,
+        "junit": 1
+      }
+    },
+    "Cybersecurity": {
+      "description": "Cybersecurity engineer and security analyst performing penetration testing, vulnerability assessments, SIEM threat monitoring, network traffic analysis, and incident response.",
+      "keywords": {
+        "cybersecurity": 3,
+        "penetration testing": 3,
+        "siem": 3,
+        "vulnerability assessment": 3,
+        "incident response": 2,
+        "splunk": 2,
+        "wireshark": 2,
+        "owasp": 2,
+        "nmap": 2,
+        "threat detection": 2,
+        "linux": 2,
+        "firewall": 1,
+        "bash": 1,
+        "python": 1
+      }
+    },
+    "UI/UX": {
+      "description": "UI/UX product designer crafting user-centered interfaces, wireframes, interactive prototypes, design systems, and usability testing studies using Figma, Sketch, and Adobe XD.",
+      "keywords": {
+        "ui/ux": 3,
+        "figma": 3,
+        "user experience": 3,
+        "user interface": 3,
+        "wireframing": 3,
+        "prototyping": 3,
+        "design systems": 2,
+        "user research": 2,
+        "usability testing": 2,
+        "interaction design": 2,
+        "information architecture": 1,
+        "adobe xd": 1,
+        "sketch": 1,
+        "responsive design": 1
+      }
+    }
+  }
+}
