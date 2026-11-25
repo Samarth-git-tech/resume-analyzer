@@ -1,0 +1,6 @@
+Toby Lindholm   |   toby.lindholm@example.com
+Target: Senior Backend Engineer
+
+-- Experience --
+2022-2026: Server Engineer, StreamBox Audio. Built ingestion APIs using nodejs and Express with mongo and postgres persistence. Designed rate-limited REST API routes, background workers, and Kafka consumers. Set up GitHub Actions for service unit tests and pushed Docker builds to AWS.
+2019-2022: Software Engineer, CartoData. Wrote Python Flask APIs, SQL migrations, and internal admin scripts. Helped frontend teammates occasionally with minor JSON payload changes, but my focus is server architecture and databases.

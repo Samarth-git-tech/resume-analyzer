@@ -1,0 +1,14 @@
+SIMON MERCER   --   simon.mercer@example.com   |   Chicago, IL
+Target Role: Senior Frontend Developer
+
+ABOUT ME
+Web developer who spends all day making browser UIs feel snappy. Started out tweaking WordPress CSS, then moved into JS/TS single-page apps.
+
+WORK HISTORY
+* Lead UI Developer @ Oakleaf Commerce (2022 - now)
+  Rebuilt our clunky checkout pages using reactjs, TS, and tailwind. Worked closely with UX folks on responsive layouts for phones and tablets so buttons actually fit without horizontal scroll. Wrote some Jest checks and cleaned up old Sass stylesheets.
+* Web Dev @ BlueHarbor Digital (2019 - 2022)
+  Maintained marketing portals with vuejs and plain JS. Occasionally touched a Node endpoint when backend teammates were out, though 95% of my time went into browser markup, HTML5 accessibility fixes, and CSS3 animations.
+
+SCHOOL
+B.A. Design & Computing, Great Lakes College, 2019

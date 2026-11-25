@@ -1,0 +1,17 @@
+Elena K. Rostom | elena.rostom@example.com
+Applying for: Senior Technology Journalist & Managing Editor
+
+ABOUT ME
+Award-winning technology reporter and editor with 8 years covering artificial intelligence regulation, open-source software ecosystems, cloud outages, and cybersecurity policy for digital publications.
+
+EDITORIAL EXPERIENCE
+Senior Tech Reporter - Silicon Chronicle (2021 - Present)
+- Published 140+ investigative features and explainers examining foundation LLM copyright lawsuits, GPU supply bottlenecks, major AWS cloud outages, and enterprise ransomware breaches.
+- Interviewed startup founders, ML researchers, and CISO policy advisors to translate complex subjects like zero-trust security, Kubernetes infrastructure shifts, and React frontend ecosystem debates for general business readers.
+- Edited breaking-news newsletters, managed freelance contributor pitches, and fact-checked technical claims ahead of daily publication deadlines.
+
+Staff Writer - ByteBrief Media (2018 - 2021)
+- Covered mobile app store antitrust hearings, consumer privacy legislation, and developer tooling trends.
+
+EDUCATION
+M.S. in Journalism - Columbia Ridge University (2016 - 2018)

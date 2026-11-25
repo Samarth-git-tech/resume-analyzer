@@ -1,0 +1,6 @@
+Hana Watanabe - hana.watanabe@example.com
+Applying for: Cybersecurity Operations Analyst
+
+Work History
+* CyberWatch MSSP (2021-present): Tier-2 SOC analyst handling real-time SIEM threat detection in Splunk, firewall log correlation, phishing triage, and incident response playbooks. Analyze suspicious pcap dumps in Wireshark and run recurring vulnerability assessment scans across Linux hosts.
+* NetGuard Corp (2019-2021): Monitored IDS alerts, assisted with Nmap perimeter audits, and wrote Bash/Python log parsers.

@@ -1,0 +1,3 @@
+Samir Patel (samir.patel@example.com)
+Target Role: Cloud Infrastructure & DevOps Engineer
+4 yrs automating AWS and GCP infrastructure with Terraform, Docker, k8s, Linux, Bash, Ansible, and CI/CD pipelines.

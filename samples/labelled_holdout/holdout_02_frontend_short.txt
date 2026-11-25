@@ -1,0 +1,3 @@
+Mina Solis | mina.solis@example.com
+Applying for: Frontend Web Engineer
+Three years building client-side dashboards in JS, TS, ReactJS, NextJS, HTML5 and CSS3 with Tailwind. Focus on responsive design and fast page loads.

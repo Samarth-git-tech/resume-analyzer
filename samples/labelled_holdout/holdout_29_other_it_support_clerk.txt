@@ -1,0 +1,17 @@
+Trevor P. Walsh | trevor.walsh@example.com
+Applying for: IT Helpdesk & Desktop Support Clerk
+
+OBJECTIVE
+Reliable Tier-1 IT Support Clerk keeping office laptops, printers, Wi-Fi access points, and employee accounts running smoothly.
+
+EXPERIENCE
+IT Support Clerk - Maplewood Logistics HQ (2021 - Present)
+- Answered 35+ daily ServiceNow helpdesk tickets covering password resets, MFA token lockouts, Outlook email sync, Zoom conference room AV setups, and VPN onboarding.
+- Imaged Windows 11 and macOS laptops, tracked asset inventory barcodes in spreadsheets, shipped loaner hardware to remote staff, and replaced faulty Ethernet patch cables.
+- Escalated suspected phishing emails and firewall block requests to the corporate security team and forwarded Linux server alerts to infrastructure engineers.
+
+Computer Lab Assistant - Community College IT Desk (2019 - 2021)
+- Maintained classroom printers, cleared paper jams, and assisted students with Wi-Fi login and Microsoft Office formatting.
+
+EDUCATION
+Associate Degree in Information Support - Metro Community College (2019)

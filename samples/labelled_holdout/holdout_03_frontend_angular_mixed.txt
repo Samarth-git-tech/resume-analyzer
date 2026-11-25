@@ -1,0 +1,6 @@
+KEVIN R. DALE
+email: kevin.dale@example.com   phone: 555-019-2203
+Seeking: Frontend Application Engineer
+
+Career Highlights
+At Veridian Portal (2020-2025) I owned the customer-facing Angular workspace. Everything was written in TS and JS with Material UI tables and custom SCSS themes. I also hooked up Figma tokens from our design team and wrote a handful of Cypress smoke checks, plus debugged CORS headers with the Java team when APIs broke. Earlier at Starlight Media I built responsive landing pages with Bootstrap, HTML5, and CSS3.

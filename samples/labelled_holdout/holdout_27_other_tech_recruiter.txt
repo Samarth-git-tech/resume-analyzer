@@ -1,0 +1,17 @@
+Vanessa Reed | vanessa.reed@example.com
+Applying for: Senior Technical Recruiter
+
+SUMMARY
+Full-cycle technical recruiter with 6 years of experience partnering with VPs of Engineering to hire software, data, and security talent across North America.
+
+EXPERIENCE
+Lead Technical Recruiter - TalentOrbit Staffing (2021 - Present)
+- Sourced and closed 75+ engineers across Backend (Python, Java, Golang, PostgreSQL, Microservices), Frontend (React, TypeScript, JS), DevOps (AWS, k8s, Docker, Terraform), and Machine Learning (PyTorch, NLP, LLMs).
+- Conducted intake calibrations with hiring managers to separate must-have technical requirements from nice-to-have tools, structured panel interview rubrics, and negotiated equity compensation offers.
+- Built diverse passive candidate pipelines using LinkedIn Recruiter, GitHub sourcing outreach, and Greenhouse ATS analytics.
+
+Technical Sourcer - CloudHire Partners (2019 - 2021)
+- Screened applicants for QA Automation (Selenium, Cypress), Cybersecurity (SIEM, penetration testing), and UI/UX Figma designer openings.
+
+EDUCATION
+B.A. in Communications - Oakwood University (2015 - 2019)

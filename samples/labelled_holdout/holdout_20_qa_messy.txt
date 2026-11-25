@@ -1,0 +1,5 @@
+Lorraine Beck | lorraine.beck@example.com
+Target: QA Automation Lead
+
+BACKGROUND
+I break software before customers do. At FinEdge (2021-2025), built automated browser regression suites with Playwright and Cypress, plus Python pytest checks for backend billing APIs. Set up Postman collections in CI to catch schema regressions before merge, and ran JMeter load tests ahead of tax season. Earlier at SoftWave I wrote Java Selenium + JUnit tests, coordinated manual exploratory bug bashes, and maintained quality assurance sign-off checklists.

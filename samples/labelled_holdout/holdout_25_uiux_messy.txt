@@ -1,0 +1,5 @@
+Maya K. Brooks | maya.brooks@example.com
+Applying for: Senior Product Designer (UI/UX)
+
+ABOUT
+Designer obsessed with making complex workflows feel effortless. At HealthBridge (2021-2025), led UX research interviews, moderated usability testing with clinicians, and rebuilt our patient portal's information architecture. Maintained our Figma design systems library, sketched low-fi wireframes, and delivered clickable prototypes to frontend devs (I know a bit of CSS3/HTML5 so handoffs go smoothly). Previously worked in Sketch and Adobe XD crafting mobile onboarding flows and interaction specs.

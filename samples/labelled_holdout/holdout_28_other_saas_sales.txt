@@ -1,0 +1,17 @@
+Derek Vance | derek.vance@example.com
+Applying for: Enterprise SaaS Account Executive
+
+PROFILE
+Quota-crushing B2B software sales executive with 7 years closing $100k-$600k annual recurring revenue contracts with Fortune 1000 IT and analytics buyers.
+
+WORK HISTORY
+Senior Enterprise Account Executive - MetricCloud Inc. (2021 - Present)
+- Closed $4.2M in net-new ARR selling cloud observability, Kubernetes cost-management, and SQL BI dashboarding subscriptions to CTOs and VP Data buyers.
+- Orchestrated complex enterprise procurement cycles covering InfoSec SOC2 questionnaires, GDPR DPAs, mutual action plans, and multi-year MSA redlines.
+- Collaborated with pre-sales solutions consultants during customer proof-of-value demos involving Snowflake, BigQuery, REST APIs, and AWS integrations, while owning commercial pricing, forecasting in Salesforce, and executive relationship building.
+
+Account Executive - DevTools Direct (2018 - 2021)
+- Consistently hit 125%+ of quarterly quota selling CI/CD developer productivity licenses to mid-market engineering leaders.
+
+EDUCATION
+B.S. in Marketing & Sales - Valley State University (2014 - 2018)

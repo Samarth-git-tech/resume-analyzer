@@ -1,0 +1,5 @@
+Dante Morales - dante.morales@example.com
+Applying for: Full Stack Developer
+
+Career Summary
+Product-minded engineer who bridges UI screens and backend APIs. At CareConnect (2021-present), built patient intake portals using reactjs, JS, CSS3, and a Python FastAPI + mongo backend. Also maintained a legacy .NET Core service and wrote postgres reporting queries. Before that, built internal dashboards with VueJS and NodeJS REST APIs while managing deployments in Git.

@@ -1,0 +1,6 @@
+Sana Iqbal | sana.iqbal@example.com
+Role Desired: Full Stack Web Engineer
+
+Experience
+- MedPortal Inc (2020-2025): End-to-end feature ownership. Built responsive React + TS views with HTML5/CSS3 on the browser side and Ruby on Rails + NodeJS Express APIs backed by PostgreSQL and Redis on the server side. Wrote API integration specs and shipped weekly releases via Git and Docker.
+- Freelance Web Dev (2018-2020): Delivered small business web apps using JS, Express, mongo, and ReactJS.

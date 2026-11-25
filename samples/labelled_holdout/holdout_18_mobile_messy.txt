@@ -1,0 +1,5 @@
+Tessa Romano | tessa.romano@example.com
+Seeking: Senior Mobile Engineer (iOS / Cross-Platform)
+
+CAREER NOTES
+I build consumer phone apps. At FitLoop (2021-2025), led development on our flagship iOS app in Swift and also shipped an Android companion module in Kotlin. Built workout timer screens, offline caching, Firebase push alerts, and App Store release automation. Earlier at CafeOrder, built a cross-platform mobile ordering app in react-native and Flutter/Dart talking to REST APIs. Worked closely with UX designers on smooth thumb gestures and mobile accessibility.

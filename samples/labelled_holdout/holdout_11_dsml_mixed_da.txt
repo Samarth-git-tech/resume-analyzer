@@ -1,0 +1,8 @@
+Clara Jensen   clara.jensen@example.com
+Target Role: Data Scientist / ML Engineer
+
+Experience
+2021-Now | Data Scientist, ShopPulse
+Started by pulling SQL cohorts and making charts, then moved into building production ML models. Trained PyTorch neural networks and sklearn gradient boosting models in Python to predict customer churn and product recommendations. Used Pandas, NumPy, and NLP embeddings on customer reviews, and set up automated model retraining pipelines (MLOps).
+2019-2021 | Junior Quantitative Researcher, FinLab
+Built time-series forecasting models with scikit learn, scipy, and Python.

@@ -1,0 +1,6 @@
+helen.grant@example.com — Helen Grant
+Role: Business & Financial Data Analyst
+
+Highlights
+* Meridian Logistics (2020-2025): Built carrier cost variance models in Microsoft Excel (pivot tables, VBA) and SQL. Created automated Power BI dashboards tracking on-time delivery and regional margin trends, plus monthly Python Pandas ETL scripts to reconcile freight invoices.
+* Oakwood Bank (2018-2020): Analyzed loan delinquency cohorts using SQL, statistics, and Tableau visualizations.

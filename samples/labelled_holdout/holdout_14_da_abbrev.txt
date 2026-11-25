@@ -1,0 +1,5 @@
+Yusuf Ali | yusuf.ali@example.com
+Target: Product Data Analyst
+
+Background
+3+ years analyzing SaaS funnels. Used SQL, Looker, Tableau, and PowerBI to track trial conversion and retention KPIs. Built A/B test calculators in MS Excel and py (Pandas, Matplotlib) using hypothesis-testing statistics. Helped clean ETL warehouse tables so finance and product shared the same revenue numbers.

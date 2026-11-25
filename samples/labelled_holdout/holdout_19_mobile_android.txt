@@ -1,0 +1,6 @@
+Kofi Mensah — kofi.mensah@example.com
+Applying for: Android Mobile Developer
+
+Experience
+- PayGo Mobile (2022-present): Engineered Android banking app features in Kotlin and Java using Jetpack Compose, Firebase crash analytics, and REST API sync. Cut cold-start time on budget Android phones by 40% and managed Google Play staged rollouts.
+- ByteApps Studio (2020-2022): Built cross-platform Flutter and Dart mobile prototypes for retail clients on both iOS and Android.

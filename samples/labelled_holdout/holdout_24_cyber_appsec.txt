@@ -1,0 +1,5 @@
+Isaac Mensah | isaac.mensah@example.com
+Target Role: Application Security Engineer
+
+Experience
+Partner with engineering squads to ship secure web apps. Lead threat modeling sessions, OWASP code reviews, and automated vulnerability assessment scanning in CI. Reproduce external pen testing findings, tune SIEM threat detection alerts for credential stuffing, and harden Linux container policies using Python and Bash tooling.

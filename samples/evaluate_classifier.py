@@ -1,4 +1,5 @@
-"""Evaluate the hybrid domain classifier on samples/labelled/ resumes."""
+"""Evaluate the hybrid domain classifier on a labelled resume directory."""
+import argparse
 import csv
 import os
 import sys
@@ -6,8 +7,7 @@ from collections import defaultdict
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 NLP_SERVICE_DIR = os.path.join(ROOT_DIR, "nlp-service")
-LABELLED_DIR = os.path.join(os.path.dirname(__file__), "labelled")
-LABELS_CSV = os.path.join(LABELLED_DIR, "labels.csv")
+DEFAULT_LABELLED_DIR = os.path.join(os.path.dirname(__file__), "labelled")
 
 if NLP_SERVICE_DIR not in sys.path:
     sys.path.insert(0, NLP_SERVICE_DIR)
@@ -72,8 +72,24 @@ def top_three_raw_scores(text: str, skills: list[str]) -> list[dict]:
     return ranked[:3]
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Evaluate domain classifier against a folder with labels.csv."
+    )
+    parser.add_argument(
+        "--dir",
+        default=DEFAULT_LABELLED_DIR,
+        help="Path to directory containing .txt resumes and labels.csv (default: samples/labelled)",
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
-    with open(LABELS_CSV, "r", encoding="utf-8", newline="") as f:
+    args = parse_args()
+    labelled_dir = os.path.abspath(args.dir)
+    labels_csv = os.path.join(labelled_dir, "labels.csv")
+
+    with open(labels_csv, "r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
 
     total = len(rows)
@@ -91,7 +107,7 @@ def main() -> int:
     for row in rows:
         filename = row["file"]
         expected = row["domain"]
-        filepath = os.path.join(LABELLED_DIR, filename)
+        filepath = os.path.join(labelled_dir, filename)
 
         with open(filepath, "r", encoding="utf-8") as rf:
             raw_text = rf.read()
@@ -136,16 +152,17 @@ def main() -> int:
             regular_total += 1
 
     acc = (correct / total * 100.0) if total else 0.0
-    hard_acc = (hard_correct / hard_total * 100.0) if hard_total else 0.0
-    reg_acc = (regular_correct / regular_total * 100.0) if regular_total else 0.0
     avg_domains = (sum(domain_list_lengths) / total) if total else 0.0
 
     print("=" * 80)
-    print("DOMAIN CLASSIFIER EVALUATION")
+    print(f"DOMAIN CLASSIFIER EVALUATION ({labelled_dir})")
     print("=" * 80)
     print(f"Overall primary-domain accuracy : {correct}/{total} ({acc:.1f}%)")
-    print(f"Hard cases accuracy ({hard_total} files)   : {hard_correct}/{hard_total} ({hard_acc:.1f}%)")
-    print(f"Regular cases accuracy ({regular_total} files): {regular_correct}/{regular_total} ({reg_acc:.1f}%)")
+    if hard_total > 0:
+        hard_acc = hard_correct / hard_total * 100.0
+        reg_acc = (regular_correct / regular_total * 100.0) if regular_total else 0.0
+        print(f"Hard cases accuracy ({hard_total} files)   : {hard_correct}/{hard_total} ({hard_acc:.1f}%)")
+        print(f"Regular cases accuracy ({regular_total} files): {regular_correct}/{regular_total} ({reg_acc:.1f}%)")
     print(f"Avg domains in list (>= 0.4)    : {avg_domains:.2f}")
     print(
         f"Resumes with >=1 wrong domain in domains list: "

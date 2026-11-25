@@ -1,0 +1,5 @@
+Victor Ramos | victor.ramos@example.com
+Role: Penetration Tester / Offensive Security Engineer
+
+Profile
+Ethical hacker focused on finding flaws before attackers do. At RedShield Sec (2021-2025), ran 40+ web and cloud pen testing engagements covering OWASP Top 10 flaws, SSRF, and IAM misconfigurations. Used nmap, Wireshark, Kali Linux, Bash, and custom py scripts to verify exploit paths and firewall gaps, then walked dev teams through vulnerability assessment remediation. Prior work in a 24/7 SOC triaging Splunk SIEM alerts and leading incident response containment.

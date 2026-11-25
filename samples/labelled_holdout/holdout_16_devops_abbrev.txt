@@ -1,0 +1,5 @@
+Gavin O'Shea | gavin.oshea@example.com
+Applying for: DevOps / Cloud Platform Engineer
+
+What I Do
+Keep production clusters from catching fire. At SkyScale (2021-2026) I manage AWS EKS k8s clusters provisioned through Terraform and Helm. Wrote gh actions cicd workflows that build Docker containers, run security scans, and roll out canary pods automatically. When Linux boxes misbehave I debug with Bash scripts, Ansible playbooks, Prometheus alerts, and Grafana latency graphs. Previously ran Azure VMs and Jenkins pipelines at BankCore.

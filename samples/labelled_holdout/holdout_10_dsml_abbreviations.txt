@@ -1,0 +1,6 @@
+Wei Zhang | wei.zhang@example.com
+Applying for: Machine Learning Scientist
+
+PROFILE
+Applied ML researcher working mostly in py. At VerbaAI (2022-2026), fine-tuned LLMs and Hugging Face transformer encoders for document search, combining PyTorch training loops with sklearn baselines and Pandas/NumPy data prep. Built evaluation harnesses tracking NDCG and hallucination metrics, and tracked experiments in MLflow.
+Earlier at RiskIQ (2019-2022), trained XGBoost and tf/Keras fraud classifiers over billion-row transaction logs, collaborating with data engineers on feature pipelines.

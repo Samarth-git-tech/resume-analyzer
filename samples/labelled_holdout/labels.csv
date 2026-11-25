@@ -1,0 +1,31 @@
+file,domain
+holdout_01_frontend_messy.txt,Frontend
+holdout_02_frontend_short.txt,Frontend
+holdout_03_frontend_angular_mixed.txt,Frontend
+holdout_04_backend_messy.txt,Backend
+holdout_05_backend_short.txt,Backend
+holdout_06_backend_node_mixed.txt,Backend
+holdout_07_fullstack_prose.txt,Full Stack
+holdout_08_fullstack_mixed.txt,Full Stack
+holdout_09_fullstack_rails_react.txt,Full Stack
+holdout_10_dsml_abbreviations.txt,Data Science and ML
+holdout_11_dsml_mixed_da.txt,Data Science and ML
+holdout_12_dsml_cv.txt,Data Science and ML
+holdout_13_da_messy.txt,Data Analyst
+holdout_14_da_abbrev.txt,Data Analyst
+holdout_15_da_finance.txt,Data Analyst
+holdout_16_devops_abbrev.txt,DevOps and Cloud
+holdout_17_devops_short.txt,DevOps and Cloud
+holdout_18_mobile_messy.txt,Mobile
+holdout_19_mobile_android.txt,Mobile
+holdout_20_qa_messy.txt,QA and Testing
+holdout_21_qa_mixed.txt,QA and Testing
+holdout_22_cyber_abbrev.txt,Cybersecurity
+holdout_23_cyber_soc.txt,Cybersecurity
+holdout_24_cyber_appsec.txt,Cybersecurity
+holdout_25_uiux_messy.txt,UI/UX
+holdout_26_uiux_research.txt,UI/UX
+holdout_27_other_tech_recruiter.txt,Other
+holdout_28_other_saas_sales.txt,Other
+holdout_29_other_it_support_clerk.txt,Other
+holdout_30_other_tech_journalist.txt,Other

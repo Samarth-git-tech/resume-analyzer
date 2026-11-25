@@ -1,0 +1,5 @@
+Owen Kim <owen.kim@example.com>
+Applying for: SDET / QA Engineer
+
+Highlights
+5 years in software quality assurance and test automation. Built end-to-end testing frameworks using Selenium, Cypress, and Pytest. Automated integration testing and unit testing coverage checks, managed bug triage, and validated REST endpoints with Postman under TDD workflows. Occasionally fixed minor React test-id attributes so E2E selectors stayed stable.

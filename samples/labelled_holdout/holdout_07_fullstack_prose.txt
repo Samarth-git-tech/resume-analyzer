@@ -1,0 +1,5 @@
+Jillian Hart (jillian.hart@example.com)
+Looking for: Full Stack Software Engineer
+
+WHAT I'VE BUILT
+Over the last 4 years at HarborCRM I've worked across the entire web stack. On any given Tuesday I might adjust a ReactJS component in TypeScript on the client side, wire up a new Express route in NodeJS, and add a column to our Postgres database. I've also shipped NextJS marketing flows with Tailwind, integrated Stripe webhooks on the server, and spun up Docker containers for local testing. Earlier internship at LeafApps involved Django templates, JS, HTML5, CSS3, and MySQL bug fixes.

@@ -1,0 +1,5 @@
+Rohan Kulkarni | rohan.kulkarni@example.com
+Objective: Backend Software Engineer
+
+Background:
+Spent the last five years writing server code that keeps high-traffic checkout systems alive. At PayPulse (2021-present) I write Python (FastAPI) and Golang services talking to postgres and Redis. We split a slow monolith into microservices communicating via gRPC and Kafka queues, and I occasionally help DevOps debug a Docker image when staging breaks. Before that at ShopGrid I maintained Django endpoints and MySQL stored procedures, optimizing ugly SQL joins that used to time out during flash sales.

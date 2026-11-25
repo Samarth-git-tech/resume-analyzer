@@ -1,0 +1,6 @@
+BRENDA HOLLOWAY
+brenda.holloway@example.com | Atlanta, GA
+Applying for: Senior Data Analyst
+
+Day-to-Day Work:
+At RetailPulse (2021-present), I live in SQL and MS Excel. Every Monday I pull weekly cohort retention tables out of Snowflake and BigQuery, check statistical significance on promo campaigns, and refresh executive PowerBI and Tableau dashboards so merchandising leads know what sold. I also write clean Python Pandas scripts to clean messy CSV vendor exports and maintain star-schema data modeling docs with our analytics team. Previously at HealthFirst I built monthly clinical wait-time scorecards in Excel and SQL Server (MSSQL).

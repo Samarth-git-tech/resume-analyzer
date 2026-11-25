@@ -1,0 +1,6 @@
+Mateusz Nowak <mateusz.nowak@example.com>
+Position: Computer Vision & Deep Learning Engineer
+
+Work
+- VisionTrack Auto (2021-2025): Trained DL object detectors and lane-segmentation models in PyTorch and TensorFlow. Preprocessed camera frames with OpenCV and NumPy, distilled heavy backbones for onboard inference, and automated dataset labeling QA in Python.
+- M.Sc. Thesis: Domain adaptation for medical X-ray classification using Keras, PyTorch, and Scikit-Learn.
