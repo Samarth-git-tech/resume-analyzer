@@ -35,10 +35,12 @@ This document tracks implementation status across the 7 build phases defined in 
   - Score gauges, skill-gap visualization, and PDF generation with PDFKit.
   - Candidate sharing consent controls.
 
-- [ ] **Phase 4: Domain Classification (Day 6)**
-  - Hybrid domain classification (`domains.json` keyword rule score + `all-MiniLM-L6-v2` embeddings).
-  - Low-confidence review flagging (`needs_review` when < 0.50).
-  - Evaluation script across 50 labelled synthetic resumes targeting ≥80% accuracy.
+- [x] **Phase 4: Domain Classification (Day 6)**
+  - Added `nlp-service/app/data/domains.json` covering 10 scored domains (`Frontend`, `Backend`, `Full Stack`, `Data Science and ML`, `Data Analyst`, `DevOps and Cloud`, `Mobile`, `QA and Testing`, `Cybersecurity`, `UI/UX`) with 13–15 weighted keywords (1–3) and one-sentence descriptions (`Other` as `< 0.4` fallback).
+  - Implemented hybrid classifier in `nlp-service/app/core/domain_classifier.py` combining weighted whole-word rule scoring and `all-MiniLM-L6-v2` description cosine similarity, gated behind `USE_EMBEDDINGS` (default `true`, `"rules_only"` fallback when `false`).
+  - Added `POST /classify` (`app/schemas/classify.py`, `app/routers/classify.py`, registered in `app/main.py`) protected by `X-NLP-Service-Key` with `needs_review` flagging below `0.50`.
+  - Created 50 labelled synthetic resumes in `samples/labelled/` (including 8 hard cases) and a 30-resume messy/indirect holdout set in `samples/labelled_holdout/`, plus `samples/evaluate_classifier.py` (`--dir` support).
+  - Evaluation results: `50/50` (`100.0%`) on the main set and `29/30` (`96.7%`) on the holdout set; 34 pytest tests passing.
 
 - [ ] **Phase 5: Bulk Ingestion and Admin (Day 7)**
   - BullMQ + Redis background workers with retries and concurrency.
