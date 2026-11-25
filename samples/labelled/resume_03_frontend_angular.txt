@@ -1,0 +1,29 @@
+Nadia Kowalski
+Email: nadia.kowalski@example.com | Phone: 555-014-0103
+
+Professional Profile
+Lead Frontend Application Engineer with 7 years of enterprise UI delivery using Angular, TypeScript, RxJS, and Material UI. Experienced in modular micro-frontends, client-side state management, strict accessibility compliance, and automated browser validation.
+
+Core Technical Skills
+Angular, TypeScript, JavaScript, HTML5, CSS3, Material UI, Sass, Responsive Design, Bootstrap, Jest, Git
+
+Professional Experience
+Principal Frontend Engineer - Meridian FinTech (2021 - Present)
+- Designed and delivered a multi-workspace portfolio management portal in Angular and TypeScript for 15,000 wealth advisors.
+- Built custom data-dense tables, keyboard-navigable dropdowns, and themed dashboards using Angular Material UI and Sass variables.
+- Optimized RxJS observable pipelines and OnPush change detection strategies, eliminating UI frame drops during live market updates.
+- Mentored 6 junior frontend developers through weekly code reviews, TypeScript generics workshops, and component architecture critiques.
+- Authored comprehensive Jest unit test suites for form validators, currency formatters, and complex client-side routing guards.
+
+Frontend Developer - Atlas Insurance Tech (2018 - 2021)
+- Implemented customer claims intake wizards with HTML5, CSS3, Bootstrap, and Angular reactive forms.
+- Reduced form abandonment by 22% by adding inline validation feedback, saved draft state in local storage, and responsive mobile layouts.
+- Worked closely with product managers and accessibility specialists to ensure full screen-reader compatibility on public enrollment flows.
+- Maintained shared UI component packages published to an internal registry with semantic versioning and visual changelogs.
+
+Selected Projects & Leadership
+Enterprise Accessibility Guidelines - Authored internal frontend accessibility checklists covering keyboard traps, focus restoration, live ARIA announcements, and automated contrast testing integrated into team pull-request templates.
+Micro-Frontend Migration Blueprint - Led technical discovery to split a legacy multi-team Angular workspace into independently deployable feature modules with shared routing, unified design tokens, and strict TypeScript strictNullChecks across all libraries.
+
+Education
+B.S. in Software Engineering - Oakridge Institute of Technology (2014 - 2018)

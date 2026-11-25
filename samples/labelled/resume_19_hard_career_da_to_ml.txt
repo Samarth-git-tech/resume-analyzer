@@ -1,0 +1,21 @@
+Rachel Greenwald
+Email: rachel.greenwald@example.com | Phone: 555-014-0405
+
+Summary
+Machine Learning Engineer who transitioned from Data Analytics into predictive modeling, NLP, and deep learning in Python. Combines strong SQL/business intuition with production PyTorch and Scikit-Learn model development.
+
+Skills
+Python, Machine Learning, Deep Learning, PyTorch, Scikit-Learn, XGBoost, NLP, Pandas, NumPy, SQL, MLOps
+
+Experience
+Machine Learning Engineer - RetentionIQ (2023 - Present)
+- Built customer churn and propensity models using Python, Scikit-Learn, XGBoost, and PyTorch neural networks.
+- Created NLP ticket-tagging models and feature pipelines in Pandas and NumPy, automating support triage.
+- Integrated model versioning and validation checks into MLOps retraining jobs.
+
+Data Analyst - RetentionIQ (2020 - 2023)
+- Previously built SQL KPI queries and executive dashboards before completing ML specialization and moving into the ML team.
+
+Education
+M.S. in Computer Science (Machine Learning) - Westlake University (2021 - 2023)
+B.S. in Economics - Westlake University (2016 - 2020)

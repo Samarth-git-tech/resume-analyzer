@@ -1,0 +1,20 @@
+Claire Bennett
+Email: claire.bennett@example.com | Phone: 555-014-0302
+
+Summary
+Full Stack Web Developer building end-to-end SaaS applications with React, TypeScript, Python, Django/FastAPI, and PostgreSQL.
+
+Skills
+React, TypeScript, JavaScript, HTML5, CSS3, Python, FastAPI, PostgreSQL, REST API, Docker, Git
+
+Experience
+Full Stack Engineer - FieldNote Analytics (2021 - Present)
+- Built interactive customer workspace views in React and TypeScript paired with Python FastAPI backend services.
+- Designed PostgreSQL tables, REST API endpoints, and frontend forms for survey authoring and live response previews.
+- Styled responsive dashboards using HTML5, CSS3, and modular UI components; deployed updates with Docker and Git workflows.
+
+Junior Full Stack Developer - MapleTech Web (2019 - 2021)
+- Created internal CRM tools combining Django templates, JavaScript, and PostgreSQL queries.
+
+Education
+B.S. in Software Engineering - Northern Lakes University (2015 - 2019)

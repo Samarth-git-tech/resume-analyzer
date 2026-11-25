@@ -1,0 +1,22 @@
+Julian Mercer
+Email: julian.mercer@example.com | Phone: 555-014-0903
+
+Professional Summary
+Application & Product Cybersecurity Engineer with 5+ years of experience securing web APIs, conducting threat modeling, OWASP Top 10 code audits, vulnerability assessments, and automated security scanning across Linux and cloud environments.
+
+Skills
+Cybersecurity, OWASP, Penetration Testing, Vulnerability Assessment, Threat Detection, Incident Response, SIEM, Splunk, Linux, Python, Bash, Firewall
+
+Experience
+Senior Application Security Engineer - VaultStream SaaS (2021 - Present)
+- Led architectural threat modeling and manual OWASP security reviews across microservices, OAuth2 flows, and multi-tenant APIs.
+- Integrated SAST, DAST, and dependency vulnerability assessment scanners into release workflows, cutting critical CVEs in production by 70%.
+- Partnered with external penetration testing vendors to reproduce, prioritize, and verify fixes for reported security findings.
+- Wrote Python automation scripts feeding application audit logs into Splunk SIEM for real-time abuse and credential-stuffing threat detection.
+- Hosted secure coding workshops for 50+ software engineers covering XSS, SQL injection, SSRF, and secrets hygiene.
+
+Security Engineer - NetFortress Labs (2019 - 2021)
+- Performed network scanning with Nmap, firewall policy reviews, and incident response drills on Linux infrastructure.
+
+Education
+M.S. in Cybersecurity - Beacon Hill University (2017 - 2019)

@@ -1,0 +1,22 @@
+Marcus Sterling
+Email: marcus.sterling@example.com | Phone: 555-014-0503
+
+Professional Summary
+Financial & Operations Data Analyst with 5 years of experience in SQL querying, Excel modeling, Power BI reporting, ETL workflows, and statistical forecasting.
+
+Skills
+SQL, Excel, Power BI, Data Analysis, Statistics, Data Modeling, ETL, Python, Pandas, Snowflake, Tableau
+
+Experience
+Financial Data Analyst - Crestline Capital (2021 - Present)
+- Built automated revenue, cash-flow, and unit-economics models in Excel and Power BI powered by Snowflake SQL views.
+- Performed variance data analysis and cohort revenue forecasting using Python, Pandas, and applied statistics.
+- Designed clean star-schema data modeling tables and daily ETL refresh schedules for accounting and FP&A teams.
+- Audited multi-currency transaction exports to eliminate reporting discrepancies across quarterly board decks.
+
+Operations Analyst - Summit Logistics (2019 - 2021)
+- Developed SQL and Tableau scorecards monitoring warehouse throughput, carrier SLA compliance, and cost per shipment.
+- Automated recurring Excel operational digests using Python scripts.
+
+Education
+B.S. in Finance and Data Analytics - Oakmont University (2015 - 2019)

@@ -1,0 +1,21 @@
+Priya Nair
+Email: priya.nair@example.com | Phone: 555-014-0205
+
+Summary
+Backend Software Engineer who transitioned from 3 years in QA Automation into server-side API development. Applies strong reliability and testing discipline to building Python FastAPI microservices, PostgreSQL schemas, and Redis-backed workflows.
+
+Skills
+Python, FastAPI, Django, PostgreSQL, Redis, REST API, Microservices, SQL, API Design, Pytest, Docker, Git
+
+Experience
+Backend Software Engineer - FinBridge API (2023 - Present)
+- Designed and shipped core account aggregation REST API endpoints using Python, FastAPI, and PostgreSQL.
+- Built microservices for asynchronous statement parsing with Redis caching and retry queues.
+- Owned SQL schema migrations, API Design reviews, and integration test suites using Pytest.
+
+QA Automation Engineer - FinBridge API (2020 - 2023)
+- Maintained Python Pytest and Selenium regression suites before transitioning internally to the backend engineering team.
+- Partnered with backend engineers to debug PostgreSQL race conditions and API contract mismatches.
+
+Education
+B.Tech in Information Technology - Greenway Institute (2016 - 2020)

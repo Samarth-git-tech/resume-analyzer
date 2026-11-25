@@ -1,0 +1,21 @@
+Samuel Park
+Email: samuel.park@example.com | Phone: 555-014-0505
+
+Summary
+Data Analyst who transitioned from 5 years as a High School Mathematics Teacher into business intelligence and analytics. Brings deep statistical fluency, clear stakeholder communication, and hands-on SQL, Excel, Tableau, and Python Pandas skills.
+
+Skills
+SQL, Data Analysis, Excel, Tableau, Power BI, Statistics, Python, Pandas, Matplotlib, Data Modeling
+
+Experience
+Junior Data Analyst - CivicMetrics Consulting (2023 - Present)
+- Wrote SQL joins, CTEs, and window functions to clean public survey datasets and build Tableau dashboards.
+- Built Excel pivot models and Python Pandas notebooks for exploratory statistical analysis and Matplotlib charts.
+- Presented KPI findings clearly to non-technical clients, drawing on years of classroom explanation skills.
+
+High School Mathematics & Statistics Teacher - Oakwood High (2018 - 2023)
+- Taught AP Statistics, probability, and quantitative reasoning; analyzed student assessment data in Excel to improve pass rates by 15%.
+
+Education
+Data Analytics Certificate - Quantitative Academy (2023)
+B.S. in Mathematics Education - State Teachers University (2014 - 2018)

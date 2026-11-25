@@ -1,0 +1,28 @@
+Kiran Deshmukh
+Email: kiran.deshmukh@example.com | Phone: 555-014-0601
+
+Professional Summary
+Senior DevOps and Cloud Infrastructure Engineer with 6+ years of experience automating multi-region AWS architectures, Kubernetes clusters, Terraform IaC modules, and zero-downtime CI/CD pipelines on Linux.
+
+Technical Skills
+AWS, Docker, Kubernetes, Terraform, CI/CD, Linux, Bash, Ansible, GitHub Actions, Helm, Prometheus, Grafana, Jenkins
+
+Professional Experience
+Lead DevOps Engineer - CloudHarbor Systems (2021 - Present)
+- Designed and maintained production EKS Kubernetes clusters across 3 AWS regions using reusable Terraform and Helm charts, supporting 99.98% uptime.
+- Built automated CI/CD release workflows in GitHub Actions and Jenkins featuring container vulnerability scans, canary rollouts, and instant rollback gates.
+- Automated Linux host hardening, patch management, and bastion provisioning with Ansible and Bash scripting.
+- Implemented full-stack observability dashboards and SLO alerting using Prometheus and Grafana, cutting mean time to detection by 60%.
+- Reduced monthly AWS cloud compute spend by 32% through rightsizing, spot node pools, and automated non-prod teardown schedules.
+
+Cloud Infrastructure Engineer - VectorNet Hosting (2019 - 2021)
+- Containerized 25+ legacy virtual-machine workloads into Docker images orchestrated via Kubernetes.
+- Managed Terraform state backends, VPC peering, IAM least-privilege policies, and automated Linux backup scripts.
+- Standardized CI/CD deployment templates across engineering teams, reducing release lead time from days to 15 minutes.
+
+Platform Reliability Initiatives
+Multi-Region Disaster Recovery Drill Framework - Authored automated Terraform and Ansible failover playbooks paired with Prometheus synthetic probes and Grafana status boards, cutting regional recovery time objective from 90 minutes to under 8 minutes during quarterly game-day exercises.
+Self-Service Developer Environments - Created reusable Helm charts and GitHub Actions CI/CD workflows that spin up ephemeral Kubernetes preview namespaces per pull request, complete with automated secret injection, log shipping, and nightly idle cleanup.
+
+Education
+B.E. in Computer Science - Deccan Engineering College (2015 - 2019)

@@ -1,0 +1,20 @@
+Robert Chen
+Email: robert.chen@example.com | Phone: 555-014-1103
+
+Summary
+Mechanical Design Engineer with 5 years of experience in SolidWorks 3D CAD modeling, thermal stress simulation, GD&T tolerancing, and CNC manufacturing support for industrial robotics.
+
+Core Skills
+SolidWorks, AutoCAD, Finite Element Analysis (FEA), GD&T, CNC Machining, Sheet Metal Design, Bill of Materials, Prototyping, Root Cause Analysis
+
+Experience
+Mechanical Engineer - Titan Automation Systems (2021 - Present)
+- Designed precision aluminum actuator housings and gear assemblies in SolidWorks with full GD&T manufacturing drawings.
+- Performed structural and thermal FEA simulations to validate safety factors under continuous factory load.
+- Collaborated with machinists and injection-molding suppliers to reduce part fabrication costs by 18%.
+
+Junior Mechanical Engineer - AeroParts Co. (2019 - 2021)
+- Created fixture assemblies in AutoCAD and supported physical prototype endurance testing in the lab.
+
+Education
+B.S. in Mechanical Engineering - Ironwood Polytechnic (2015 - 2019)

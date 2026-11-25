@@ -1,0 +1,22 @@
+Amara Okafor
+Email: amara.okafor@example.com | Phone: 555-014-0703
+
+Professional Summary
+Cross-Platform Mobile Application Engineer with 5 years of experience delivering iOS and Android mobile apps using Flutter, Dart, React Native, and Firebase. Skilled in state management, native platform channels, and App Store / Google Play release pipelines.
+
+Technical Skills
+Flutter, Dart, React Native, Mobile, iOS, Android, Swift, Kotlin, Firebase, REST API, Git
+
+Experience
+Lead Mobile Developer - CarePulse Telehealth (2021 - Present)
+- Engineered a HIPAA-ready cross-platform mobile telemedicine app in Flutter and Dart deployed simultaneously to iOS and Android.
+- Built custom native Swift and Kotlin platform bridges for encrypted video calling and background health sensor syncing.
+- Integrated Firebase authentication, push notifications, and REST API video session tokens across mobile clients.
+- Established golden widget tests and automated TestFlight / Play Console beta distribution workflows.
+
+Mobile Engineer - ShopSwift Apps (2019 - 2021)
+- Developed cross-platform retail mobile apps using React Native and TypeScript with smooth gesture-based navigation.
+- Collaborated with mobile QA engineers to resolve device-specific layout quirks across Android and iOS handsets.
+
+Education
+B.S. in Computer Science - Meridian Tech University (2015 - 2019)

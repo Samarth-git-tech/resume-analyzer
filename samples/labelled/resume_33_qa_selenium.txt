@@ -1,0 +1,27 @@
+Meera Krishnan
+Email: meera.krishnan@example.com | Phone: 555-014-0801
+
+Professional Summary
+Senior Quality Assurance & Test Automation Engineer with 6 years of experience architecting automated regression, API, and end-to-end testing frameworks using Selenium, Cypress, JUnit, TestNG, and Postman. Dedicated to shift-left quality gates and zero-defect releases.
+
+Technical Skills
+Quality Assurance, Test Automation, Selenium, Cypress, Postman, JUnit, Regression Testing, End-to-End Testing, Integration Testing, Unit Testing, Java, Python
+
+Work Experience
+Lead QA Automation Engineer - BankVault Digital (2021 - Present)
+- Architected a scalable Selenium WebDriver and Java/JUnit page-object test automation suite covering 450+ critical banking workflows.
+- Integrated automated regression testing and end-to-end testing gates into daily release pipelines, cutting production hotfixes by 55%.
+- Built comprehensive REST API integration testing collections in Postman and Newman covering authentication, edge payloads, and error codes.
+- Partnered with product managers to define acceptance criteria, test plans, boundary test matrices, and bug triage SLAs.
+- Mentored 4 manual QA analysts in writing maintainable automated scripts and analyzing flaky test root causes.
+
+QA Engineer - ShopWave Systems (2018 - 2021)
+- Executed functional, cross-browser, and regression testing cycles across web and checkout releases.
+- Built automated smoke tests with Selenium and Cypress, reducing manual regression sign-off time from 3 days to 4 hours.
+
+Quality Engineering Initiatives
+Flake-Free Parallel Test Grid - Configured containerized Selenium Grid and Cypress parallel runners with deterministic seed fixtures, video failure artifacts, and automated retry triage reports, cutting nightly regression execution from 3 hours to 18 minutes.
+Contract & Regression Test Matrix - Established standardized Postman API schema assertions, integration testing coverage dashboards, and release readiness sign-off checklists across six product squads, improving pre-release defect detection across payment and onboarding flows.
+
+Education
+B.E. in Information Science - Bangalore Tech Institute (2014 - 2018)

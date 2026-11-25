@@ -1,0 +1,20 @@
+Hannah Abbott
+Email: hannah.abbott@example.com | Phone: 555-014-0202
+
+Summary
+Backend Engineer focused on clean API design, asynchronous Python services, and PostgreSQL data modeling.
+
+Skills
+Python, FastAPI, Django, PostgreSQL, Redis, SQL, REST API, Microservices, API Design, Docker, Git
+
+Experience
+Backend Software Engineer - ClinicSync Health (2021 - Present)
+- Built HIPAA-compliant scheduling and billing REST APIs using Python, FastAPI, and PostgreSQL.
+- Added Redis-backed task queues and rate limiting to handle peak clinic check-in traffic smoothly.
+- Migrated legacy Django ORM queries to indexed SQL queries, cutting endpoint latency by 55%.
+
+Software Engineer - CivicData Systems (2019 - 2021)
+- Maintained Django backend services and PostgreSQL migrations for municipal permit workflows.
+
+Education
+B.S. in Computer Science - Valley Forge University (2015 - 2019)

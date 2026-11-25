@@ -1,0 +1,27 @@
+Sofia Alvarez
+Email: sofia.alvarez@example.com | Phone: 555-014-0701
+
+Professional Summary
+Senior Mobile iOS Developer with 6 years of experience shipping consumer and fintech mobile apps in Swift, SwiftUI, UIKit, and Objective-C. Passionate about smooth 60fps animations, offline-first caching, App Store release reliability, and mobile accessibility.
+
+Technical Skills
+Swift, Objective-C, Mobile, iOS, Firebase, REST API, Git, Unit Testing
+
+Work Experience
+Senior iOS Mobile Engineer - PocketMint Banking (2021 - Present)
+- Architected flagship iOS mobile banking features in Swift and SwiftUI used by 1.2M active monthly customers with a 4.8-star App Store rating.
+- Integrated REST API endpoints, biometric FaceID authentication, and Firebase push notifications with offline CoreData synchronization.
+- Migrated legacy Objective-C payment modules to modern Swift concurrency (async/await), cutting crash rates by 62%.
+- Built automated XCUITest and unit testing suites, ensuring reliable weekly App Store releases across iPhone and iPad screen sizes.
+- Collaborated closely with mobile UI/UX designers to implement Dynamic Type, VoiceOver labels, and haptic feedback patterns.
+
+iOS Developer - TrailGuide Outdoors (2019 - 2021)
+- Built offline GPS trail maps, elevation charts, and mobile trip-sharing features in Swift for iOS devices.
+- Optimized background location tracking to cut mobile battery consumption by 30% during multi-hour hikes.
+
+Mobile Engineering Highlights
+Offline-First Synchronization Engine - Built a deterministic local SQLite and CoreData conflict-resolution layer for Swift iOS clients operating in low-connectivity environments, syncing queued financial transactions cleanly when network connectivity resumes.
+Mobile Release Automation - Standardized Fastlane signing, TestFlight beta rollouts, crash symbolication, and automated UI snapshot verification across four flagship iOS mobile applications, cutting manual release preparation time from half a day to twenty minutes per weekly build.
+
+Education
+B.S. in Computer Science - Coastal State University (2015 - 2019)

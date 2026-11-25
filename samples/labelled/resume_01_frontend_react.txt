@@ -1,0 +1,28 @@
+Maya Lin
+Email: maya.lin@example.com | Phone: 555-014-0101 | Portfolio: https://example.com/mayalin
+
+Professional Summary
+Senior Frontend Engineer with 6 years of experience architecting accessible, high-performance single-page web applications. Passionate about React component design, strict TypeScript architectures, responsive design systems, and Core Web Vitals optimization across consumer SaaS products.
+
+Technical Skills
+React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Next.js, Responsive Design, Jest, Material UI, Sass, Git, REST API
+
+Work Experience
+Senior Frontend Developer - PixelCraft Digital (2022 - Present)
+- Led the migration of a 120k-line legacy JavaScript dashboard to React 18 and TypeScript, reducing runtime UI exceptions by 48% and improving bundle load speed by 35%.
+- Built a reusable accessible component library using Tailwind CSS and HTML5/CSS3 landmarks, adopted by 4 product squads across web storefronts.
+- Implemented server-side rendering and incremental static regeneration with Next.js for SEO-critical landing pages, boosting organic conversion by 19%.
+- Partnered with UX designers to translate Figma specs into pixel-accurate responsive layouts supporting mobile, tablet, and widescreen breakpoints.
+- Established automated unit and component testing standards with Jest and React Testing Library, raising frontend test coverage from 42% to 84%.
+
+Frontend Software Engineer - BrightWave Media (2019 - 2022)
+- Developed interactive analytics charts, multi-step onboarding forms, and real-time notification drawers using React, TypeScript, and Material UI.
+- Refactored global stylesheets into modular Sass tokens and responsive grid templates, cutting CSS payload size by 28%.
+- Collaborated with backend engineers on REST API payload contracts, client-side caching, and optimistic UI updates.
+- Conducted accessibility audits covering keyboard navigation, focus traps, ARIA attributes, and WCAG AA color contrast compliance.
+
+Selected Projects
+Design Token Explorer - Built an open internal showcase with Next.js, Tailwind CSS, and TypeScript to preview color palettes, typography scales, and spacing utilities live in the browser.
+
+Education
+B.S. in Computer Science - Harborview University (2015 - 2019)

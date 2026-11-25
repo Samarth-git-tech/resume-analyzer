@@ -1,0 +1,20 @@
+Tessa Vance
+Email: tessa.vance@example.com | Phone: 555-014-0304
+
+Summary
+Full Stack Developer leaning toward frontend craft while owning Node.js APIs and database persistence for end-to-end product features.
+
+Skills
+React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Node.js, Express, PostgreSQL, MongoDB, REST API, Git
+
+Experience
+Full Stack Product Engineer - StudioFlow (2022 - Present)
+- Built collaborative canvas UIs in React, Next.js, TypeScript, and Tailwind CSS alongside Express and Node.js backend endpoints.
+- Designed PostgreSQL schemas and MongoDB document stores for user projects, permissions, and version snapshots.
+- Owned end-to-end feature delivery across client components, REST API handlers, and database migrations.
+
+Frontend & Full Stack Developer - BlueOak Digital (2020 - 2022)
+- Developed marketing and customer portal pages in React, HTML5, CSS3, and Node.js Express services.
+
+Education
+B.S. in Computer Science - Riverbank College (2016 - 2020)

@@ -1,0 +1,22 @@
+Elena Novak
+Email: elena.novak@example.com | Phone: 555-014-0603
+
+Professional Summary
+Site Reliability & DevOps Engineer with 5 years of hands-on experience running production Kubernetes workloads on GCP and AWS, infrastructure-as-code automation with Terraform, and observability tooling.
+
+Skills
+GCP, AWS, Kubernetes, Docker, Terraform, CI/CD, Helm, Prometheus, Grafana, Linux, Bash, Jenkins, GitHub Actions
+
+Experience
+Site Reliability Engineer - ChronoPay Global (2021 - Present)
+- Managed high-availability GKE Kubernetes clusters on GCP with Terraform, Helm charts, and automated multi-zone failover.
+- Maintained Prometheus alerting rules, Grafana SLO burn-rate dashboards, and on-call runbooks in Linux environments.
+- Streamlined CI/CD build pipelines in GitHub Actions and Jenkins, cutting Docker image build times by 50% with layer caching.
+- Authored Bash and Python operational scripts for automated certificate rotation, log archival, and incident triage.
+
+DevOps Specialist - SkyVault Storage (2019 - 2021)
+- Migrated on-premise build agents to containerized Docker runners in AWS and GCP.
+- Automated environment provisioning with Terraform modules to eliminate manual configuration drift.
+
+Education
+B.S. in Computer Systems - Baltic Tech University (2015 - 2019)

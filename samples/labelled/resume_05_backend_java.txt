@@ -1,0 +1,30 @@
+Arjun Mehta
+Email: arjun.mehta@example.com | Phone: 555-014-0201
+
+Summary
+Senior Backend Software Engineer with 7+ years of experience building fault-tolerant distributed systems, event-driven microservices, and high-throughput REST and gRPC APIs in Java and Spring Boot. Deep expertise in relational database tuning, Redis caching, and message streaming.
+
+Technical Skills
+Java, Spring Boot, PostgreSQL, MySQL, Redis, Kafka, REST API, Microservices, gRPC, SQL, API Design, Docker, Git
+
+Professional Experience
+Staff Backend Engineer - LedgerStream Financial (2021 - Present)
+- Architected high-volume payment settlement microservices in Java and Spring Boot processing 40M+ daily transactions at 99.99% availability.
+- Designed idempotent REST API and internal gRPC service contracts with strict schema versioning, rate limiting, and circuit breakers.
+- Optimized PostgreSQL indexing, connection pooling, and table partitioning strategies, reducing p99 query latency from 420ms to 38ms.
+- Implemented distributed Redis caching and Kafka event consumers to decouple ledger reconciliation from synchronous checkout paths.
+- Led architecture reviews and incident postmortems across a 12-person backend platform organization.
+
+Backend Engineer - CargoPulse Logistics (2018 - 2021)
+- Built shipment tracking and warehouse allocation services using Java, Spring Boot, and MySQL.
+- Replaced monolithic batch jobs with Kafka-backed microservices, shrinking inventory sync lag from 2 hours to under 10 seconds.
+- Containerized backend services with Docker for reproducible local integration testing and staging environments.
+- Mentored new hires on SQL query profiling, transactional isolation levels, and clean API design principles.
+
+Architecture & Platform Contributions
+High-Throughput Idempotency Framework - Designed a reusable Java and Spring Boot idempotency middleware backed by Redis distributed locks and PostgreSQL unique constraints, eliminating duplicate settlement charges during network retries and upstream timeouts.
+Zero-Downtime Database Migrations - Established expand-and-contract SQL migration practices across 14 backend microservices, allowing schema evolution without locking critical transactional tables during peak business hours.
+
+Education
+M.S. in Computer Science - Summit Polytechnic University (2016 - 2018)
+B.Tech in Computer Engineering - Riverdale University (2012 - 2016)

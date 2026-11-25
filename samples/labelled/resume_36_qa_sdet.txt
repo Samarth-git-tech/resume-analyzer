@@ -1,0 +1,22 @@
+Gavin Price
+Email: gavin.price@example.com | Phone: 555-014-0804
+
+Professional Summary
+Software Development Engineer in Test (SDET) with 5+ years of experience building Python Pytest, Playwright, Selenium, and API test automation harnesses. Strong background in TDD, integration testing, and continuous quality assurance metrics.
+
+Skills
+Quality Assurance, Test Automation, Pytest, Playwright, Selenium, Cypress, Postman, Unit Testing, Integration Testing, End-to-End Testing, Regression Testing, TDD, Python
+
+Experience
+Senior SDET - MedFlow Diagnostics (2021 - Present)
+- Built a unified Python Pytest and Playwright test automation framework validating clinician web portals and backend APIs.
+- Designed automated integration testing and unit testing coverage gates across microservices, raising defect detection pre-merge by 48%.
+- Created synthetic test-data factories and Postman validation suites for HL7/FHIR healthcare APIs.
+- Coordinated quarterly regression testing sign-offs, release readiness scorecards, and root-cause defect audits.
+
+SDET - CoreLedger Tech (2019 - 2021)
+- Developed Selenium and Cypress end-to-end testing suites for financial onboarding workflows under strict TDD guidelines.
+- Collaborated with developers to isolate race conditions and improve deterministic test execution.
+
+Education
+B.S. in Computer Science - Redrock University (2015 - 2019)

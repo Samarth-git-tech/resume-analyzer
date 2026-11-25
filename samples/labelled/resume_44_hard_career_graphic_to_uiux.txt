@@ -1,0 +1,21 @@
+Isabella Rossi
+Email: isabella.rossi@example.com | Phone: 555-014-1004
+
+Summary
+UI/UX Product Designer who transitioned from 4 years in Brand & Graphic Design into digital User Experience, Figma Design Systems, Wireframing, and Usability Testing.
+
+Skills
+UI/UX, Figma, User Experience, User Interface, Wireframing, Prototyping, User Research, Usability Testing, Interaction Design, Adobe XD, Photoshop, Illustrator
+
+Experience
+Product UI/UX Designer - NovaShop Commerce (2023 - Present)
+- Redesigned product discovery and cart drawers using Figma wireframing, interactive prototyping, and usability testing with 25 shoppers.
+- Created modular UI/UX component libraries and interaction design specs tailored for responsive web viewports.
+- Conducted user research interviews to simplify filter taxonomies and checkout clarity.
+
+Graphic & Brand Designer - NovaShop Commerce (2019 - 2023)
+- Designed print packaging, campaign illustrations, and brand visual assets in Illustrator and Photoshop before transitioning to the product UI/UX team.
+
+Education
+UX Design Certificate - Interaction Design Lab (2022)
+B.A. in Graphic Design - Valley Art Academy (2015 - 2019)

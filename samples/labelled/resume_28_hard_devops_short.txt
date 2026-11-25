@@ -1,0 +1,12 @@
+Tariq Aziz
+Email: tariq.aziz@example.com | Phone: 555-014-0604
+
+Summary
+DevOps and Cloud Engineer focused on Docker, Kubernetes, AWS, Terraform, and CI/CD automation.
+
+Skills
+Docker, Kubernetes, AWS, Terraform, CI/CD, Linux, Bash, GitHub Actions
+
+Experience
+Cloud DevOps Engineer - RapidDeploy (2022 - Present)
+- Automated AWS infrastructure with Terraform and managed Kubernetes deployments via CI/CD pipelines on Linux.

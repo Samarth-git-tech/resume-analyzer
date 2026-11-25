@@ -1,0 +1,20 @@
+Fatima Zahra
+Email: fatima.zahra@example.com | Phone: 555-014-0902
+
+Summary
+SOC & Threat Detection Cybersecurity Analyst specializing in Splunk SIEM monitoring, incident response, Wireshark packet analysis, and Linux log forensics.
+
+Skills
+Cybersecurity, SIEM, Splunk, Incident Response, Threat Detection, Wireshark, Vulnerability Assessment, Firewall, Linux, Bash, Python
+
+Experience
+Senior SOC Analyst - Aegis Managed Defense (2021 - Present)
+- Triaged and investigated Tier-2/3 security alerts in Splunk SIEM, leading end-to-end incident response containment and root-cause forensics.
+- Authored custom threat detection correlation rules and Python/Bash enrichment scripts to cut false-positive alert fatigue by 35%.
+- Inspected suspicious lateral movement and C2 traffic using Wireshark packet captures and firewall logs.
+
+Cybersecurity Analyst - MetroBank SecOps (2019 - 2021)
+- Performed daily vulnerability assessment triage, endpoint EDR reviews, and phishing incident response.
+
+Education
+B.S. in Information Security - Crescent University (2015 - 2019)

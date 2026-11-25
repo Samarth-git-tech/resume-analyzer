@@ -1,0 +1,12 @@
+Leo Rossi
+Email: leo.rossi@example.com | Phone: 555-014-0704
+
+Summary
+Mobile App Developer building native iOS and Android apps with Swift, Kotlin, and Flutter.
+
+Skills
+Swift, Kotlin, Flutter, React Native, Mobile, iOS, Android, Firebase
+
+Experience
+Mobile Developer - AppCraft (2022 - Present)
+- Shipped iOS and Android mobile apps using Flutter, Swift, Kotlin, and Firebase.

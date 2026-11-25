@@ -1,0 +1,17 @@
+Caleb Vance
+Email: caleb.vance@example.com | Phone: 555-014-0904
+
+Summary
+Cybersecurity & Network Defense Specialist experienced in SIEM telemetry, Nmap auditing, firewall hardening, and vulnerability management.
+
+Skills
+Cybersecurity, SIEM, Vulnerability Assessment, Penetration Testing, Nmap, Wireshark, Firewall, Threat Detection, Incident Response, Linux, Bash
+
+Experience
+Security Operations Engineer - IronGate Networks (2021 - Present)
+- Hardened Linux perimeter firewalls, VPN gateways, and network segmentation policies across hybrid data centers.
+- Ran recurring Nmap and vulnerability assessment scans, coordinating patch SLAs with infrastructure teams.
+- Analyzed packet captures in Wireshark and maintained SIEM threat detection dashboards for incident response.
+
+Education
+B.S. in Network Security - Heartland Polytechnic (2017 - 2021)

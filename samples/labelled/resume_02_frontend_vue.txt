@@ -1,0 +1,21 @@
+Liam O'Connor
+Email: liam.oconnor@example.com | Phone: 555-014-0102
+
+Summary
+Frontend Developer specializing in Vue.js, TypeScript, and modern CSS3 animations for responsive e-commerce and publishing interfaces.
+
+Skills
+Vue.js, JavaScript, TypeScript, HTML5, CSS3, Sass, Tailwind CSS, Responsive Design, Git
+
+Experience
+Frontend Engineer - Clover Commerce (2021 - Present)
+- Built storefront filtering, dynamic cart drawers, and checkout flows in Vue.js and TypeScript serving 200k monthly shoppers.
+- Styled responsive mobile-first layouts using CSS3 Flexbox, Grid, and Sass mixins.
+- Reduced Largest Contentful Paint by 40% via lazy-loaded route chunks and image optimization.
+
+Junior Web Developer - Northstar Studio (2019 - 2021)
+- Converted marketing wireframes into semantic HTML5, CSS3, and vanilla JavaScript landing pages.
+- Fixed cross-browser layout regressions across Safari, Chrome, and Firefox.
+
+Education
+B.A. in Interactive Media - Lakeside College (2015 - 2019)

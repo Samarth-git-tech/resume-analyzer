@@ -1,0 +1,51 @@
+file,domain
+resume_01_frontend_react.txt,Frontend
+resume_02_frontend_vue.txt,Frontend
+resume_03_frontend_angular.txt,Frontend
+resume_04_frontend_nextjs.txt,Frontend
+resume_05_backend_java.txt,Backend
+resume_06_backend_python.txt,Backend
+resume_07_backend_node.txt,Backend
+resume_08_backend_go.txt,Backend
+resume_09_hard_career_qa_to_backend.txt,Backend
+resume_10_fullstack_mern.txt,Full Stack
+resume_11_fullstack_python_react.txt,Full Stack
+resume_12_fullstack_dotnet_react.txt,Full Stack
+resume_13_hard_fullstack_fe_heavy.txt,Full Stack
+resume_14_hard_fullstack_be_heavy.txt,Full Stack
+resume_15_ds_ml_nlp.txt,Data Science and ML
+resume_16_ds_ml_cv.txt,Data Science and ML
+resume_17_ds_ml_tabular.txt,Data Science and ML
+resume_18_ds_ml_llm.txt,Data Science and ML
+resume_19_hard_career_da_to_ml.txt,Data Science and ML
+resume_20_data_analyst_bi.txt,Data Analyst
+resume_21_data_analyst_product.txt,Data Analyst
+resume_22_data_analyst_finance.txt,Data Analyst
+resume_23_data_analyst_ops.txt,Data Analyst
+resume_24_hard_career_teacher_to_da.txt,Data Analyst
+resume_25_devops_aws.txt,DevOps and Cloud
+resume_26_devops_azure.txt,DevOps and Cloud
+resume_27_devops_gcp_sre.txt,DevOps and Cloud
+resume_28_hard_devops_short.txt,DevOps and Cloud
+resume_29_mobile_ios.txt,Mobile
+resume_30_mobile_android.txt,Mobile
+resume_31_mobile_flutter.txt,Mobile
+resume_32_hard_mobile_short.txt,Mobile
+resume_33_qa_selenium.txt,QA and Testing
+resume_34_qa_playwright.txt,QA and Testing
+resume_35_qa_performance.txt,QA and Testing
+resume_36_qa_sdet.txt,QA and Testing
+resume_37_cyber_pentest.txt,Cybersecurity
+resume_38_cyber_soc.txt,Cybersecurity
+resume_39_cyber_appsec.txt,Cybersecurity
+resume_40_cyber_cloudsec.txt,Cybersecurity
+resume_41_uiux_product.txt,UI/UX
+resume_42_uiux_research.txt,UI/UX
+resume_43_uiux_design_sys.txt,UI/UX
+resume_44_hard_career_graphic_to_uiux.txt,UI/UX
+resume_45_other_accountant.txt,Other
+resume_46_other_hr_manager.txt,Other
+resume_47_other_mechanical_eng.txt,Other
+resume_48_other_marketing.txt,Other
+resume_49_other_supply_chain.txt,Other
+resume_50_other_educator_short.txt,Other

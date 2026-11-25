@@ -1,0 +1,20 @@
+Ethan Brooks
+Email: ethan.brooks@example.com | Phone: 555-014-0104
+
+Summary
+UI-focused Frontend Engineer building fast React, Next.js, and Svelte web applications with Tailwind CSS and Styled-Components.
+
+Technical Skills
+React, Next.js, Svelte, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, Styled-Components, Responsive Design
+
+Experience
+Frontend Developer - Pulse Social (2022 - Present)
+- Created interactive creator dashboards in React, Next.js, and TypeScript with dark/light theme switching via Tailwind CSS.
+- Built lightweight marketing microsites using Svelte and semantic HTML5/CSS3.
+- Improved lighthouse performance scores from 68 to 96 through code splitting and font preloading.
+
+Web Developer Intern - Sparkline Labs (2021 - 2022)
+- Implemented responsive pricing tables and component prototypes with Styled-Components and JavaScript.
+
+Education
+B.S. in Computer Science - Metro State University (2018 - 2022)

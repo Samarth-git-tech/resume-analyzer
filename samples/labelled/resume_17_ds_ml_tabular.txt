@@ -1,0 +1,23 @@
+Grace Wu
+Email: grace.wu@example.com | Phone: 555-014-0403
+
+Summary
+Applied Data Scientist and ML Engineer with 5 years of experience designing credit risk models, churn predictors, and recommendation engines using Python, Scikit-Learn, XGBoost, LightGBM, PyTorch, and MLOps workflows.
+
+Technical Skills
+Python, Machine Learning, Deep Learning, Scikit-Learn, XGBoost, LightGBM, PyTorch, Pandas, NumPy, SQL, MLOps, MLflow
+
+Experience
+Senior Data Scientist - TrustScore Lending (2021 - Present)
+- Developed gradient-boosted credit underwriting models using Scikit-Learn, XGBoost, and LightGBM on 25M borrower records, reducing default loss by 14%.
+- Built feature engineering pipelines in Python, Pandas, and NumPy with strict leakage checks and SHAP explainability reports.
+- Deployed real-time scoring endpoints and automated retraining workflows tracked in MLflow under MLOps governance.
+- Experimented with tabular deep learning architectures in PyTorch to capture nonlinear interaction signals across behavioral sequences.
+
+Machine Learning Specialist - CartPulse Retail (2019 - 2021)
+- Engineered customer lifetime value and demand forecasting models using Python, Scikit-Learn, and XGBoost.
+- Partnered with engineering to serve model predictions in production with sub-50ms latency.
+
+Education
+M.S. in Data Science - Central Tech University (2017 - 2019)
+B.S. in Statistics - Central Tech University (2013 - 2017)

@@ -1,0 +1,20 @@
+Trevor Jenkins
+Email: trevor.jenkins@example.com | Phone: 555-014-0802
+
+Summary
+QA Automation Engineer focused on Playwright, Cypress, Pytest, and reliable end-to-end testing in modern CI pipelines.
+
+Skills
+Quality Assurance, Test Automation, Playwright, Cypress, Pytest, End-to-End Testing, Integration Testing, Regression Testing, Postman, TDD
+
+Experience
+Senior QA Engineer - CloudDocs SaaS (2021 - Present)
+- Migrated flaky legacy UI checks to Playwright and TypeScript, running 300+ parallel end-to-end testing specs in under 6 minutes.
+- Built Python Pytest API integration testing suites and Postman contract collections for document-sharing endpoints.
+- Championed TDD practices and exploratory bug bashes prior to major releases.
+
+QA Analyst - GreenLeaf Software (2019 - 2021)
+- Wrote Cypress regression testing specs and tracked defect lifecycles across biweekly sprints.
+
+Education
+B.S. in Computer Information Systems - Pinewood College (2015 - 2019)

@@ -1,0 +1,24 @@
+Devon Carter
+Email: devon.carter@example.com | Phone: 555-014-0203
+
+Professional Summary
+Backend Platform Engineer with 5+ years of experience designing scalable server-side APIs, background worker pipelines, and distributed persistence layers using Node.js, TypeScript, PostgreSQL, MongoDB, and Redis. Strong background in API security, webhook delivery, and microservices reliability.
+
+Technical Skills
+Node.js, Python, PostgreSQL, MongoDB, Redis, REST API, GraphQL, Microservices, API Design, SQL, Kafka, Docker
+
+Experience
+Senior Backend Developer - RelayPay Technologies (2022 - Present)
+- Engineered multi-tenant billing and webhook dispatch microservices in Node.js with PostgreSQL and Redis Streams, handling 12,000 requests per minute.
+- Designed GraphQL and REST API gateways featuring token-bucket rate limiting, JWT verification, and structured audit trails.
+- Built retry queues and dead-letter consumers backed by Kafka to guarantee at-least-once webhook delivery to merchant endpoints.
+- Reduced database lock contention during monthly invoicing runs by refactoring SQL transactions and introducing read replicas.
+- Authored technical RFCs for service decomposition, idempotency keys, and zero-downtime schema migrations.
+
+Backend Software Engineer - ParcelGrid Inc. (2020 - 2022)
+- Developed route optimization and carrier integration services in Node.js and Python backed by MongoDB and PostgreSQL.
+- Built Redis geospatial caches to speed up nearest-depot lookups by 6x under peak holiday load.
+- Implemented automated contract tests and OpenAPI documentation for partner-facing REST API endpoints.
+
+Education
+B.S. in Information Systems - Pinecrest University (2016 - 2020)

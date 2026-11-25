@@ -1,0 +1,17 @@
+Omar Farooq
+Email: omar.farooq@example.com | Phone: 555-014-0404
+
+Summary
+AI / ML Engineer building retrieval-augmented generation (LLM) systems, NLP classifiers, and deep learning embeddings.
+
+Skills
+Python, Machine Learning, Deep Learning, LLM, NLP, Transformers, PyTorch, LangChain, Scikit-Learn, Pandas, NumPy
+
+Experience
+Applied ML Engineer - DocuMind AI (2022 - Present)
+- Built production LLM question-answering pipelines combining Hugging Face Transformers embeddings, LangChain orchestration, and PyTorch rerankers.
+- Fine-tuned NLP intent classifiers using Scikit-Learn and PyTorch, improving routing accuracy by 21%.
+- Evaluated hallucination rates and retrieval precision across curated benchmark datasets in Python and Pandas.
+
+Education
+M.S. in Computer Science (ML Track) - Silverpine University (2020 - 2022)

@@ -1,0 +1,28 @@
+Lucas Morales
+Email: lucas.morales@example.com | Phone: 555-014-0301
+
+Professional Summary
+Full Stack Software Engineer with 5 years of experience delivering end-to-end web products across React client interfaces, Node.js and Express server APIs, and MongoDB/PostgreSQL databases. Skilled at owning features from database schema design to responsive frontend deployment.
+
+Technical Skills
+React, Node.js, Express, TypeScript, JavaScript, MongoDB, PostgreSQL, HTML5, CSS3, REST API, Next.js, Docker, Git
+
+Work Experience
+Senior Full Stack Engineer - HabitLoop Health (2022 - Present)
+- Built patient engagement portals end to end using React, TypeScript, Next.js, Node.js, and Express backed by PostgreSQL and MongoDB.
+- Designed REST API endpoints for care-plan scheduling, authentication, and real-time messaging, alongside responsive React frontend views.
+- Migrated legacy JavaScript modules to TypeScript across both frontend UI components and Express backend controllers, cutting integration bugs by 35%.
+- Containerized the full stack web app and database stack using Docker Compose for streamlined onboarding and CI previews.
+- Collaborated with product and design leads to ship weekly end-to-end customer workflows from UI wireframes to production SQL migrations.
+
+Full Stack Developer - MarketSquare Apps (2020 - 2022)
+- Developed vendor storefronts and admin dashboards using React, HTML5, CSS3, Node.js, Express, and MongoDB.
+- Implemented Stripe checkout webhooks, role-based access middleware, and responsive order-history tables.
+- Optimized MongoDB aggregation queries and frontend state caching, cutting page load times by 40%.
+
+Selected Projects
+Multi-Tenant Booking Portal - Architected an end-to-end appointment scheduling platform using Next.js, React, TypeScript, Node.js, Express, and PostgreSQL, supporting custom tenant branding, calendar sync webhooks, and responsive mobile views.
+Realtime Collaboration Feed - Built a live activity stream and comment thread system with React state hooks, Express WebSocket endpoints, and MongoDB change streams, sustaining sub-100ms update delivery across concurrent team workspaces and automated integration checks.
+
+Education
+B.S. in Computer Science - Sunridge University (2016 - 2020)

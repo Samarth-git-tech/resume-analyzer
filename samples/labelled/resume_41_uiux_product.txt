@@ -1,0 +1,27 @@
+Chloe Laurent
+Email: chloe.laurent@example.com | Phone: 555-014-1001
+
+Professional Summary
+Senior UI/UX Product Designer with 6 years of experience shaping intuitive B2B and consumer digital products. Specialized in Figma design systems, user research, wireframing, interactive prototyping, information architecture, and moderated usability testing.
+
+Core Skills
+UI/UX, Figma, User Experience, User Interface, Wireframing, Prototyping, Design Systems, User Research, Usability Testing, Interaction Design, Information Architecture, Responsive Design
+
+Design Experience
+Lead UI/UX Designer - FlowState Workspace (2021 - Present)
+- Owned end-to-end User Experience and User Interface design for a collaborative project-planning SaaS product used by 90k teams.
+- Built and governed a multi-brand Figma Design Systems library with auto-layout components, accessibility tokens, and interaction guidelines.
+- Planned and moderated 40+ qualitative user research interviews and usability testing sessions, lifting onboarding task completion from 64% to 89%.
+- Produced low-fidelity wireframing flows, information architecture sitemaps, and high-fidelity clickable prototyping demos in Figma for stakeholder sign-off.
+- Partnered daily with frontend engineers during design QA handoffs to verify spacing, micro-interactions, and responsive breakpoints.
+
+UI/UX Designer - BrightHealth Portal (2018 - 2021)
+- Redesigned patient appointment booking journeys through iterative wireframing, interaction design specs, and usability testing with older adults.
+- Reduced support tickets related to navigation confusion by 38% after restructuring the portal's information architecture.
+
+Selected Design Case Studies
+Enterprise Billing Redesign - Led end-to-end discovery, stakeholder workshops, wireframing, and moderated usability testing across 18 finance administrators to unify invoice reconciliation into a single responsive Figma workflow, cutting average task completion time by 42%.
+Design System Accessibility Audit - Partnered with product managers and UI engineers to audit 65 core Figma components for keyboard focus states, color contrast ratios, screen-reader hierarchy, and consistent interaction design documentation across web and tablet breakpoints.
+
+Education
+B.F.A. in Interaction & Communication Design - Lumina Art Institute (2014 - 2018)

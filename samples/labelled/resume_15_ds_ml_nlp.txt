@@ -1,0 +1,31 @@
+Dr. Sophia Patel
+Email: sophia.patel@example.com | Phone: 555-014-0401
+
+Professional Summary
+Senior Machine Learning Scientist with 6 years of experience developing production NLP models, transformer fine-tuning pipelines, and predictive ranking systems using Python, PyTorch, Hugging Face Transformers, and Scikit-Learn.
+
+Technical Skills
+Python, Machine Learning, Deep Learning, PyTorch, TensorFlow, Scikit-Learn, NLP, Transformers, LLM, Pandas, NumPy, MLflow, MLOps
+
+Work Experience
+Senior Machine Learning Engineer - LexiCore AI (2022 - Present)
+- Fine-tuned domain-specific transformer and LLM models in PyTorch and Hugging Face Transformers for semantic document retrieval and contract clause classification, lifting F1 score from 0.78 to 0.91.
+- Built end-to-end NLP preprocessing, embedding generation, and evaluation pipelines using Python, Pandas, NumPy, and Scikit-Learn.
+- Implemented MLOps model tracking, experiment versioning, and automated drift monitoring with MLflow.
+- Reduced inference latency by 45% through ONNX quantization and batched GPU serving.
+
+Data Scientist - SignalWave Commerce (2019 - 2022)
+- Developed deep learning text embeddings and gradient-boosted propensity models using TensorFlow, Keras, and Scikit-Learn to personalize search ranking.
+- Designed offline A/B replay benchmarks and feature stores in Python and NumPy for 10M+ user sessions.
+- Collaborated with product teams to translate business retention goals into measurable machine learning objectives.
+
+Publications & Research
+Authored peer-reviewed papers on multilingual named entity recognition, cross-domain embedding alignment, and low-resource transformer adaptation for legal and biomedical corpora.
+
+Selected ML Projects
+Open Clinical Summarizer - Built an evaluation benchmark comparing fine-tuned encoder-decoder transformers and retrieval-augmented LLM pipelines on de-identified medical notes, measuring factual consistency, ROUGE scores, and latency across batch sizes.
+Semantic Reranking Engine - Trained a bi-encoder and cross-encoder neural ranking stack in PyTorch and Scikit-Learn to improve long-tail search precision across technical knowledge bases, complete with automated MLOps offline regression gates and MLflow metric logging.
+
+Education
+Ph.D. in Machine Learning - Northbridge University (2015 - 2019)
+B.S. in Applied Mathematics - Northbridge University (2011 - 2015)

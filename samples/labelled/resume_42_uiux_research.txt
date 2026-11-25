@@ -1,0 +1,20 @@
+Sienna Cho
+Email: sienna.cho@example.com | Phone: 555-014-1002
+
+Summary
+UX Designer and Researcher focused on User Research, Usability Testing, Wireframing, and Figma Prototyping for mobile and web products.
+
+Skills
+UI/UX, User Experience, User Interface, Figma, User Research, Usability Testing, Wireframing, Prototyping, Information Architecture, Sketch
+
+Experience
+UX Designer - Wayfinder Travel (2021 - Present)
+- Conducted generative user research, diary studies, and unmoderated usability testing across 120+ travelers to simplify trip checkout.
+- Translated research insights into journey maps, wireframing flows, and interactive Figma and Sketch prototypes.
+- Collaborated with product managers to refine information architecture and reduce booking drop-off by 17%.
+
+Junior UX Researcher - StudioPulse (2019 - 2021)
+- Synthesized usability testing recordings, persona cards, and heuristic UI/UX evaluations.
+
+Education
+M.S. in Human-Computer Interaction - Pacific Design University (2017 - 2019)

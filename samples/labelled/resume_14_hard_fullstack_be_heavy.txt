@@ -1,0 +1,20 @@
+Nikhil Rao
+Email: nikhil.rao@example.com | Phone: 555-014-0305
+
+Summary
+Full Stack Engineer with strong backend foundations in Node.js, Python, and PostgreSQL who also builds customer-facing React and TypeScript web interfaces.
+
+Skills
+Node.js, Express, Python, PostgreSQL, MongoDB, REST API, React, TypeScript, JavaScript, HTML5, CSS3, Docker, Git
+
+Experience
+Full Stack Software Engineer - VeriTrack Compliance (2021 - Present)
+- Built end-to-end compliance workflow modules: React and TypeScript frontend wizards backed by Node.js Express APIs and PostgreSQL.
+- Created Python document-indexing workers and MongoDB audit logs exposed via REST API endpoints to the React UI.
+- Implemented responsive HTML5 and CSS3 table views, client-side filtering, and Dockerized local full-stack environments.
+
+Software Engineer - Apex Core Apps (2019 - 2021)
+- Developed full-stack internal tools using Python, JavaScript, React, and PostgreSQL.
+
+Education
+B.Tech in Computer Science - Horizon Institute (2015 - 2019)

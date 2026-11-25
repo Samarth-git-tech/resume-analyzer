@@ -1,0 +1,28 @@
+Daniel Brooks
+Email: daniel.brooks@example.com | Phone: 555-014-0501
+
+Professional Summary
+Senior Data Analyst with 6 years of experience turning complex operational and customer datasets into executive BI dashboards, cohort analyses, and KPI reporting using SQL, Excel, Tableau, Power BI, and Python.
+
+Technical Skills
+SQL, Data Analysis, Excel, Tableau, Power BI, Statistics, Pandas, Python, Data Modeling, ETL, BigQuery, Snowflake
+
+Work Experience
+Senior Business Data Analyst - HarborRetail Group (2021 - Present)
+- Authored complex SQL queries across Snowflake and BigQuery data warehouses to track weekly revenue retention, basket size, and regional margin KPIs.
+- Designed interactive executive dashboards in Tableau and Power BI used daily by 80+ merchandising and finance stakeholders.
+- Built automated Excel financial reconciliation workbooks with pivot tables, Power Query, and statistical variance checks.
+- Partnered with analytics engineers on ETL transformations and dimensional data modeling to standardize single-source-of-truth metrics.
+- Conducted A/B test hypothesis testing and statistical significance reviews in Python (Pandas) and Excel for pricing promotions.
+
+Data Analyst - MetroHealth Services (2019 - 2021)
+- Performed patient wait-time data analysis using SQL, Excel, and Tableau, identifying scheduling bottlenecks that cut clinic delays by 18%.
+- Automated weekly CSV and SQL reporting pipelines in Python Pandas, saving 12 analyst hours every week.
+- Presented quarterly statistical trend briefings to operations leadership with clear visual storytelling.
+
+Selected Analytics Initiatives
+Customer Cohort Lifetime Value Workbook - Built a self-updating Snowflake SQL and Tableau executive workbook tracking 24-month cohort retention, discount elasticity, and channel payback periods across 12 regional markets, replacing five disconnected legacy spreadsheets.
+Executive KPI Governance Catalog - Standardized 45 revenue, churn, and inventory definitions across Power BI semantic datasets, BigQuery SQL views, and automated Excel reconciliation templates, eliminating conflicting metric definitions during quarterly board reviews.
+
+Education
+B.S. in Statistics and Economics - Grandview University (2015 - 2019)

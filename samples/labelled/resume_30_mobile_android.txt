@@ -1,0 +1,20 @@
+Jason Park
+Email: jason.park@example.com | Phone: 555-014-0702
+
+Summary
+Mobile Android Engineer experienced in Kotlin, Jetpack Compose, Firebase, and offline mobile architectures.
+
+Skills
+Kotlin, Android, Mobile, Java, Firebase, REST API, Git
+
+Experience
+Android Mobile Developer - RideHop Mobility (2021 - Present)
+- Built real-time rider booking and turn-by-turn map screens in Kotlin and Jetpack Compose for the Android mobile app.
+- Integrated Firebase Cloud Messaging, Google Maps SDK, and REST API polling with Room local persistence.
+- Reduced APK startup time by 35% and maintained 99.6% crash-free mobile sessions on Google Play.
+
+Junior Android Developer - NoteCraft Mobile (2019 - 2021)
+- Maintained Kotlin and Java mobile widgets, push notifications, and in-app billing flows.
+
+Education
+B.S. in Software Engineering - Canyon Ridge University (2015 - 2019)

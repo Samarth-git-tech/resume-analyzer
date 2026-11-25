@@ -1,0 +1,17 @@
+Aisha Khan
+Email: aisha.khan@example.com | Phone: 555-014-0504
+
+Summary
+Data Analyst experienced in SQL, Power BI, Excel, ETL pipelines, and exploratory data analysis.
+
+Skills
+SQL, Data Analysis, Excel, Power BI, Tableau, ETL, Data Modeling, Statistics, Pandas, Python
+
+Experience
+Data Analyst - FreshCart Delivery (2022 - Present)
+- Queried order fulfillment databases with SQL to identify delivery delay patterns across 15 metro zones.
+- Built Power BI dashboards and Excel KPI trackers reviewed weekly by regional operations managers.
+- Maintained lightweight Python Pandas ETL scripts to clean vendor inventory feeds.
+
+Education
+B.S. in Management Information Systems - Cedar Valley University (2018 - 2022)

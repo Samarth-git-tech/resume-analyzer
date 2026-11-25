@@ -1,0 +1,20 @@
+Brandon Cole
+Email: brandon.cole@example.com | Phone: 555-014-0602
+
+Summary
+Cloud & DevOps Engineer specializing in Microsoft Azure, Kubernetes (AKS), Terraform, Docker, and GitHub Actions CI/CD automation.
+
+Skills
+Azure, Docker, Kubernetes, Terraform, CI/CD, GitHub Actions, Linux, Bash, Ansible, Prometheus, Grafana
+
+Experience
+DevOps Engineer - Northstar Insurance Cloud (2021 - Present)
+- Provisioned Azure AKS clusters, virtual networks, and Key Vault secrets using Terraform and Ansible playbooks.
+- Built GitHub Actions CI/CD pipelines to build Docker containers, run smoke checks, and promote releases to staging and production.
+- Monitored cluster health and pod autoscaling metrics with Prometheus and Grafana on Linux nodes.
+
+Systems Administrator - Heartland Tech (2019 - 2021)
+- Managed Linux servers, Bash backup automation, and Docker host maintenance.
+
+Education
+B.S. in Information Technology - Prairie State University (2015 - 2019)

@@ -1,0 +1,20 @@
+Zoe Hernandez
+Email: zoe.hernandez@example.com | Phone: 555-014-0502
+
+Summary
+Product Data Analyst skilled in SQL, Python, Looker, Tableau, and statistical experimentation for SaaS funnel optimization.
+
+Skills
+SQL, Data Analysis, Python, Pandas, Matplotlib, Statistics, Tableau, Looker, Excel, BigQuery
+
+Experience
+Product Data Analyst - Streamline App (2021 - Present)
+- Analyzed onboarding funnel drop-offs and cohort retention in BigQuery SQL and Python Pandas.
+- Built self-serve product KPI dashboards in Looker and Tableau, tracking activation and feature adoption.
+- Designed and evaluated A/B experiments using frequentist statistics and Matplotlib visualizations.
+
+Junior Data Analyst - ClickMetric (2019 - 2021)
+- Created weekly campaign performance reports in Excel and SQL for marketing stakeholders.
+
+Education
+B.S. in Applied Mathematics - Evergreen University (2015 - 2019)

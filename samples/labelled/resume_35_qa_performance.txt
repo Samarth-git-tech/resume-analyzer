@@ -1,0 +1,20 @@
+Nora Lindqvist
+Email: nora.lindqvist@example.com | Phone: 555-014-0803
+
+Summary
+Quality Assurance & Performance Test Engineer skilled in JMeter, k6, Selenium, Postman, and automated regression testing.
+
+Skills
+Quality Assurance, Test Automation, JMeter, Selenium, Postman, Regression Testing, Integration Testing, Unit Testing, Pytest
+
+Experience
+Performance & QA Engineer - TicketPulse Events (2021 - Present)
+- Designed JMeter load and stress testing scenarios simulating 100k concurrent ticket buyers ahead of major concert drops.
+- Automated functional regression testing suites with Selenium and Pytest, plus API assertions in Postman.
+- Identified database connection pool exhaustion during integration testing, preventing major launch-day outages.
+
+QA Tester - BrightPath Edu (2019 - 2021)
+- Authored test cases, executed manual and automated regression testing, and verified bug fixes across web releases.
+
+Education
+B.S. in Software Quality & Systems - Nordic Applied University (2015 - 2019)

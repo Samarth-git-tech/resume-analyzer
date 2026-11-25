@@ -1,0 +1,20 @@
+Victor Hugo Silva
+Email: victor.silva@example.com | Phone: 555-014-0402
+
+Summary
+Machine Learning Engineer specializing in Computer Vision, Deep Learning, and edge model deployment with PyTorch and OpenCV.
+
+Skills
+Python, Machine Learning, Deep Learning, Computer Vision, PyTorch, TensorFlow, Keras, OpenCV, NumPy, Pandas, Scikit-Learn, MLOps
+
+Experience
+Computer Vision ML Engineer - VisionGrid Robotics (2021 - Present)
+- Trained object detection and semantic segmentation neural networks in PyTorch and TensorFlow for automated warehouse inspection.
+- Built image augmentation and preprocessing pipelines using OpenCV and NumPy, raising defect recall to 96.4%.
+- Deployed quantized Keras and PyTorch models to edge GPUs with automated MLOps validation checks.
+
+Data Scientist - AeroSense Labs (2019 - 2021)
+- Applied Scikit-Learn clustering and deep learning anomaly detection to aerial sensor imagery.
+
+Education
+M.S. in Artificial Intelligence - Bayshore University (2017 - 2019)
