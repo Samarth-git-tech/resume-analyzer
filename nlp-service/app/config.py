@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     ENV: str = "development"
     HOST: str = "127.0.0.1"
     PORT: int = 8000
+    USE_EMBEDDINGS: bool = True
 
     model_config = SettingsConfigDict(
         env_file=os.path.join(os.path.dirname(__file__), "..", ".env"),
