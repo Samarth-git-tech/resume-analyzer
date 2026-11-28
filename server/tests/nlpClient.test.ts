@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { parseResume, analyzeResume } from '../src/services/nlpClient';
+import { parseResume, analyzeResume, classifyResume } from '../src/services/nlpClient';
 import { env } from '../src/config/env';
 
 const jsonRes = (status: number, body: unknown) =>
@@ -59,6 +59,35 @@ describe('nlpClient', () => {
   it('treats a 401 from the service (wrong key) as 503, not as a user error', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonRes(401, { detail: 'Invalid key' })));
     const err = await analyzeResume('t', []).catch((e) => e);
+    expect(err.statusCode).toBe(503);
+  });
+
+  it('sends /classify as JSON and maps the response', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonRes(200, {
+        domains: [{ name: 'Backend', confidence: 0.71, rule_score: 0.8, embedding_score: 0.62 }],
+        primary_domain: 'Backend',
+        primary_confidence: 0.71,
+        needs_review: false,
+        method: 'hybrid',
+      })
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const out = await classifyResume('some text', ['python']);
+    expect(fetchMock.mock.calls[0][0]).toBe(`${env.NLP_SERVICE_URL}/classify`);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({ text: 'some text', skills: ['python'] });
+    expect(out).toEqual({
+      domains: [{ name: 'Backend', confidence: 0.71 }],
+      primaryDomain: 'Backend',
+      primaryConfidence: 0.71,
+      needsReview: false,
+      method: 'hybrid',
+    });
+  });
+
+  it('treats a 404 from the NLP service (no /classify yet) as unavailable', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(jsonRes(404, { detail: 'Not Found' })));
+    const err = await classifyResume('t', []).catch((e) => e);
     expect(err.statusCode).toBe(503);
   });
 });

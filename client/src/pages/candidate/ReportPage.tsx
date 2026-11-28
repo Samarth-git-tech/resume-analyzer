@@ -98,6 +98,32 @@ export const ReportPage: React.FC = () => {
         </Card>
       </div>
 
+      {resume?.primaryDomain && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Detected domain</CardTitle>
+            <CardDescription>The area your resume best fits, based on its skills and wording.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap items-center gap-2">
+            {resume.status === 'needs_review' ? (
+              <span className="text-sm text-muted-foreground">
+                Not enough clear signal to pick one domain. Adding a skills section and project details usually helps.
+              </span>
+            ) : (
+              <>
+                <Badge>{resume.primaryDomain}</Badge>
+                {typeof resume.primaryConfidence === 'number' && (
+                  <span className="text-sm text-muted-foreground">{Math.round(resume.primaryConfidence * 100)}% confidence</span>
+                )}
+                {resume.domains?.filter((d) => d.name !== resume.primaryDomain).map((d) => (
+                  <Badge key={d.name} variant="outline">{d.name}</Badge>
+                ))}
+              </>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       {analysis.suggestions.length > 0 && (
         <Card>
           <CardHeader><CardTitle>Suggestions</CardTitle></CardHeader>

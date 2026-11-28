@@ -8,7 +8,7 @@ import { Resume } from '../models/Resume';
 import { Analysis } from '../models/Analysis';
 import { env } from '../config/env';
 import { detectFileType, extensionMatchesType, sanitizeFilename } from '../config/multer';
-import { parseResume, analyzeResume } from '../services/nlpClient';
+import { parseResume, analyzeResume, classifyResume, ClassifyResult } from '../services/nlpClient';
 import { findRole } from '../data/roleCatalog';
 import { HttpError } from '../utils/httpError';
 
@@ -41,6 +41,15 @@ export const uploadResume = async (req: Request, res: Response, next: NextFuncti
     // 1) NLP first: nothing is written to disk if the file is rejected.
     const parsed = await parseResume(file.buffer, originalName);
 
+    // 1b) Domain classification. A classifier outage must never block the upload itself:
+    //     the resume is saved without a domain and can be classified later.
+    let classification: ClassifyResult | null = null;
+    try {
+      classification = await classifyResume(parsed.cleanedText, parsed.detectedSkills);
+    } catch (err) {
+      console.warn('[classify] skipped:', err instanceof Error ? err.message : err);
+    }
+
     // 2) Disk write with a server-generated name and a validated extension.
     const storedName = `${crypto.randomUUID()}.${type}`;
     await fs.mkdir(uploadDir(), { recursive: true });
@@ -56,7 +65,14 @@ export const uploadResume = async (req: Request, res: Response, next: NextFuncti
       sections: Object.fromEntries(Object.entries(parsed.sections).map(([k, v]) => [k, Boolean(v && v.trim())])),
       skills: parsed.detectedSkills,
       completeness: parsed.completenessScore,
-      status: 'ready',
+      ...(classification
+        ? {
+            domains: classification.domains,
+            primaryDomain: classification.primaryDomain,
+            primaryConfidence: classification.primaryConfidence,
+          }
+        : {}),
+      status: classification?.needsReview ? 'needs_review' : 'ready',
       consent: { shareWithCompanies: false },
     });
 

@@ -6,10 +6,11 @@ import path from 'path';
 vi.mock('../src/services/nlpClient', () => ({
   parseResume: vi.fn(),
   analyzeResume: vi.fn(),
+  classifyResume: vi.fn(),
 }));
 
 import { createApp } from '../src/app';
-import { parseResume, analyzeResume } from '../src/services/nlpClient';
+import { parseResume, analyzeResume, classifyResume } from '../src/services/nlpClient';
 import { HttpError } from '../src/utils/httpError';
 import { Resume } from '../src/models/Resume';
 import { env } from '../src/config/env';
@@ -17,6 +18,7 @@ import { env } from '../src/config/env';
 const app = createApp();
 const mParse = vi.mocked(parseResume);
 const mAnalyze = vi.mocked(analyzeResume);
+const mClassify = vi.mocked(classifyResume);
 
 const SECRET_TEXT = 'SECRET RAW TEXT jane@example.com +91 90000 00000';
 
@@ -42,6 +44,13 @@ beforeEach(() => {
     detectedSkills: ['python', 'sql'],
     sections: { skills: 'python, sql', summary: '' },
     completenessScore: 50,
+  });
+  mClassify.mockResolvedValue({
+    domains: [{ name: 'Backend', confidence: 0.71 }],
+    primaryDomain: 'Backend',
+    primaryConfidence: 0.71,
+    needsReview: false,
+    method: 'hybrid',
   });
   mAnalyze.mockResolvedValue({
     matchedSkills: ['python', 'sql'],
@@ -154,6 +163,40 @@ describe('POST /api/resumes', () => {
     const body = JSON.stringify(res.body);
     expect(body).not.toContain(env.NLP_SERVICE_KEY);
     expect(body).not.toContain(env.NLP_SERVICE_URL);
+  });
+});
+
+describe('domain classification', () => {
+  it('saves domains and the primary domain and sends text and skills to the classifier', async () => {
+    const cookie = await register('dom1@example.com');
+    const res = await upload(cookie);
+    expect(res.status).toBe(201);
+    expect(res.body.resume.primaryDomain).toBe('Backend');
+    expect(res.body.resume.primaryConfidence).toBe(0.71);
+    expect(res.body.resume.domains).toEqual([{ name: 'Backend', confidence: 0.71 }]);
+    expect(res.body.resume.status).toBe('ready');
+    expect(mClassify).toHaveBeenCalledWith(SECRET_TEXT, ['python', 'sql']);
+    expect(JSON.stringify(res.body)).not.toContain('SECRET RAW TEXT');
+  });
+
+  it('marks low-confidence resumes as needs_review', async () => {
+    mClassify.mockResolvedValue({ domains: [], primaryDomain: 'Other', primaryConfidence: 0.31, needsReview: true, method: 'hybrid' });
+    const cookie = await register('dom2@example.com');
+    const res = await upload(cookie);
+    expect(res.status).toBe(201);
+    expect(res.body.resume.status).toBe('needs_review');
+    expect(res.body.resume.primaryDomain).toBe('Other');
+    expect(res.body.resume.domains).toEqual([]);
+  });
+
+  it('still accepts the upload when the classifier is unavailable', async () => {
+    mClassify.mockRejectedValue(new HttpError(503, 'unavailable', 'SERVICE_UNAVAILABLE'));
+    const cookie = await register('dom3@example.com');
+    const res = await upload(cookie);
+    expect(res.status).toBe(201);
+    expect(res.body.resume.status).toBe('ready');
+    expect(res.body.resume.primaryDomain).toBeUndefined();
+    expect(filesOnDisk()).toHaveLength(1);
   });
 });
 

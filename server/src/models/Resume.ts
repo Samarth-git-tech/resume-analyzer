@@ -8,7 +8,10 @@ export interface IResume extends Document {
   skills: string[];
   sections?: Record<string, boolean>;
   completeness: number;
-  status: 'ready';
+  domains: { name: string; confidence: number }[];
+  primaryDomain?: string;
+  primaryConfidence?: number;
+  status: 'ready' | 'needs_review';
   consent: {
     shareWithCompanies: boolean;
     grantedAt?: Date;
@@ -25,7 +28,10 @@ const ResumeSchema = new Schema<IResume>(
     skills: [{ type: String }],
     sections: { type: Schema.Types.Mixed, select: false },
     completeness: { type: Number, required: true, min: 0, max: 100 },
-    status: { type: String, enum: ['ready'], default: 'ready' },
+    domains: [{ _id: false, name: { type: String, required: true }, confidence: { type: Number, required: true } }],
+    primaryDomain: { type: String },
+    primaryConfidence: { type: Number, min: 0, max: 1 },
+    status: { type: String, enum: ['ready', 'needs_review'], default: 'ready', index: true },
     consent: {
       shareWithCompanies: { type: Boolean, default: false },
       grantedAt: { type: Date },

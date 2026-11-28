@@ -16,6 +16,19 @@ export interface AnalyzeResult {
   suggestions: string[];
 }
 
+export interface DomainScore {
+  name: string;
+  confidence: number;
+}
+
+export interface ClassifyResult {
+  domains: DomainScore[];
+  primaryDomain: string;
+  primaryConfidence: number;
+  needsReview: boolean;
+  method: string;
+}
+
 const TIMEOUT_MS = 30_000;
 
 /** Map an NLP service error code to a client-safe error. NLP URL/key never leak. */
@@ -65,7 +78,8 @@ async function callNlp(path: string, init: { body: FormData | string; headers?: 
 
   if (!res.ok) {
     // 401/403 from the service means our own key is wrong: that is our fault, not the user's.
-    if (res.status === 401 || res.status === 403 || res.status >= 500) {
+    // 404 means we called the wrong service or an NLP build without this route: also not the user's fault.
+    if (res.status === 401 || res.status === 403 || res.status === 404 || res.status >= 500) {
       console.warn('[nlp] service error', res.status, JSON.stringify(json).slice(0, 300));
       throw unavailable();
     }
@@ -102,5 +116,23 @@ export async function analyzeResume(text: string, requiredSkills: string[]): Pro
     coveragePercent: Number(j.coverage_percent ?? 0),
     completenessScore: Number(j.completeness_score ?? 0),
     suggestions: j.suggestions ?? [],
+  };
+}
+
+/** POST /classify is JSON. Contract: see PHASE4_TASK.md section 5. */
+export async function classifyResume(text: string, skills: string[]): Promise<ClassifyResult> {
+  const j = await callNlp('/classify', {
+    body: JSON.stringify({ text, skills }),
+    headers: { 'Content-Type': 'application/json' },
+  });
+  const domains: DomainScore[] = Array.isArray(j.domains)
+    ? j.domains.map((d: any) => ({ name: String(d.name), confidence: Number(d.confidence) }))
+    : [];
+  return {
+    domains,
+    primaryDomain: typeof j.primary_domain === 'string' ? j.primary_domain : 'Other',
+    primaryConfidence: Number(j.primary_confidence ?? 0),
+    needsReview: Boolean(j.needs_review),
+    method: typeof j.method === 'string' ? j.method : 'unknown',
   };
 }

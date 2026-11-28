@@ -5,6 +5,10 @@ export interface ResumeSummary {
   skills: string[];
   completeness: number;
   consent: { shareWithCompanies: boolean; grantedAt?: string };
+  domains?: { name: string; confidence: number }[];
+  primaryDomain?: string;
+  primaryConfidence?: number;
+  status?: 'ready' | 'needs_review';
   createdAt: string;
 }
 export interface Analysis {
@@ -27,7 +31,7 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`/api${path}`, { credentials: 'include', cache: 'no-store', ...init });
+  const res = await fetch(`/api${path}`, { credentials: 'include', ...init });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     let code: string | undefined;
@@ -48,11 +52,7 @@ const json = (method: string, body: unknown): RequestInit => ({
 });
 
 export const api = {
-    roles: () =>
-    request<{ roles: Role[] }>('/roles').then((r) => {
-      if (!r || !Array.isArray(r.roles)) throw new ApiError(500, 'Unexpected response from /api/roles. Is the server restarted with the latest code?');
-      return r.roles;
-    }),
+  roles: () => request<{ roles: Role[] }>('/roles').then((r) => r.roles),
   resumes: () => request<{ resumes: ResumeSummary[] }>('/resumes').then((r) => r.resumes),
   uploadResume: (file: File) => {
     const form = new FormData();
