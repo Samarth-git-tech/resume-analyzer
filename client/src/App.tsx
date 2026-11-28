@@ -14,6 +14,10 @@ import { NewAnalysisPage } from '@/pages/candidate/NewAnalysisPage';
 import { ReportPage } from '@/pages/candidate/ReportPage';
 import { CompanyDashboard } from '@/pages/company/Dashboard';
 import { AdminDashboard } from '@/pages/admin/Dashboard';
+import { BulkUploadPage } from '@/pages/admin/BulkUploadPage';
+import { BatchPage } from '@/pages/admin/BatchPage';
+import { ReviewPage } from '@/pages/admin/ReviewPage';
+import { ResumesPage } from '@/pages/admin/ResumesPage';
 import { UnauthorizedPage } from '@/pages/UnauthorizedPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -51,6 +55,10 @@ export const App: React.FC = () => {
         <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
           <Route element={<AdminLayout />}>
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/bulk-upload" element={<BulkUploadPage />} />
+            <Route path="/admin/batches/:id" element={<BatchPage />} />
+            <Route path="/admin/review" element={<ReviewPage />} />
+            <Route path="/admin/resumes" element={<ResumesPage />} />
             <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
           </Route>
         </Route>

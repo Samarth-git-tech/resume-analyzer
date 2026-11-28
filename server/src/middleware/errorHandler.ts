@@ -31,9 +31,14 @@ export const errorHandler = (
   // Multer errors (file too large, too many files, unexpected field)
   if (err?.name === 'MulterError') {
     const tooLarge = err.code === 'LIMIT_FILE_SIZE';
+    const tooMany = err.code === 'LIMIT_FILE_COUNT';
     res.status(tooLarge ? 413 : 400).json({
-      error: tooLarge ? 'File exceeds the 5 MB limit.' : 'Invalid upload. Send a single file in the "file" field.',
-      code: tooLarge ? 'FILE_TOO_LARGE' : 'INVALID_UPLOAD',
+      error: tooLarge
+        ? 'File exceeds the 5 MB limit.'
+        : tooMany
+          ? 'Too many files in one upload (maximum 300 per batch).'
+          : 'Invalid upload. Check the field name and send the files again.',
+      code: tooLarge ? 'FILE_TOO_LARGE' : tooMany ? 'TOO_MANY_FILES' : 'INVALID_UPLOAD',
     });
     return;
   }

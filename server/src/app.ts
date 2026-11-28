@@ -9,6 +9,7 @@ import healthRoutes from './routes/health';
 import roleRoutes from './routes/roles';
 import resumeRoutes from './routes/resumes';
 import analysisRoutes from './routes/analyses';
+import adminRoutes from './routes/admin';
 import { errorHandler } from './middleware/errorHandler';
 
 export const createApp = (): Express => {
@@ -40,6 +41,9 @@ export const createApp = (): Express => {
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: 'Too many requests, please try again later' },
+    // The admin page polls a batch every 2 seconds while files are processing; the route is
+    // admin-only and has its own cheap query, so it must not eat the shared request budget.
+    skip: (req) => req.path.startsWith('/admin/batches'),
   });
 
   const authLimiter = rateLimit({
@@ -48,11 +52,6 @@ export const createApp = (): Express => {
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: 'Too many authentication attempts, please try again later' },
-  });
-
-  app.use('/api', (_req, res, next) => {
-    res.set('Cache-Control', 'no-store');
-    next();
   });
 
   app.use('/api', apiLimiter);
@@ -65,6 +64,7 @@ export const createApp = (): Express => {
   app.use('/api/roles', roleRoutes);
   app.use('/api/resumes', resumeRoutes);
   app.use('/api/analyses', analysisRoutes);
+  app.use('/api/admin', adminRoutes);
 
   // Global Error Handler
   app.use(errorHandler);

@@ -71,3 +71,70 @@ export const api = {
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 export const ACCEPTED_EXT = ['pdf', 'docx', 'txt'];
+
+/* ------------------------------------------------------------------ admin (Phase 5) */
+
+export const DOMAINS = [
+  'Frontend', 'Backend', 'Full Stack', 'Data Science and ML', 'Data Analyst', 'DevOps and Cloud',
+  'Mobile', 'QA and Testing', 'Cybersecurity', 'UI/UX', 'Other',
+] as const;
+
+export const MAX_BATCH_FILES = 300;
+
+export type ItemStatus = 'queued' | 'processing' | 'done' | 'failed';
+
+export interface BatchSummary {
+  id: string;
+  total: number;
+  createdAt: string;
+  status: 'processing' | 'completed';
+  counts: Record<ItemStatus, number>;
+  needsReview: number;
+}
+export interface BatchItemInfo {
+  id: string;
+  originalName: string;
+  status: ItemStatus;
+  error?: string;
+  resumeId?: string;
+  primaryDomain?: string | null;
+  primaryConfidence?: number | null;
+  needsReview?: boolean;
+}
+export interface AdminResume extends ResumeSummary {
+  source: 'candidate' | 'admin';
+  domainSource?: 'nlp' | 'admin';
+}
+export interface AdminList { resumes: AdminResume[]; total: number; page: number; limit: number }
+export interface AdminStats {
+  resumes: {
+    total: number; candidateUploads: number; adminUploads: number;
+    ready: number; needsReview: number; averageCompleteness: number;
+  };
+  domains: { name: string; count: number }[];
+  users: { candidates: number; companies: number; admins: number };
+  batches: { total: number; filesInProgress: number };
+}
+
+const query = (params: Record<string, string | number | undefined>): string => {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') q.set(k, String(v));
+  const s = q.toString();
+  return s ? `?${s}` : '';
+};
+
+export const adminApi = {
+  stats: () => request<AdminStats>('/admin/stats'),
+  bulkUpload: (files: File[]) => {
+    const form = new FormData();
+    for (const f of files) form.append('files', f);
+    return request<{ batch: BatchSummary }>('/admin/resumes/bulk', { method: 'POST', body: form }).then((r) => r.batch);
+  },
+  batches: () => request<{ batches: BatchSummary[] }>('/admin/batches').then((r) => r.batches),
+  batch: (id: string) => request<{ batch: BatchSummary; items: BatchItemInfo[] }>(`/admin/batches/${id}`),
+  review: (page = 1, limit = 20) => request<AdminList>(`/admin/review${query({ page, limit })}`),
+  resumes: (p: { page?: number; limit?: number; status?: string; source?: string; domain?: string }) =>
+    request<AdminList>(`/admin/resumes${query(p)}`),
+  setDomain: (resumeId: string, domain: string) =>
+    request<{ resume: AdminResume }>(`/admin/resumes/${resumeId}/domain`, json('PATCH', { domain })).then((r) => r.resume),
+};
