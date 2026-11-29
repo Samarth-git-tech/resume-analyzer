@@ -1,18 +1,21 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, LogOut } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { api, ApiError, ResumeSummary } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export const ClaimPage: React.FC = () => {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, logout } = useAuth();
   const [searchParams] = useSearchParams();
   const { token: paramToken } = useParams();
   const navigate = useNavigate();
 
   const token = (searchParams.get('token') ?? paramToken ?? '').trim();
+
+  const attemptedTokenRef = useRef<string | null>(null);
+  const succeededRef = useRef(false);
 
   const [claiming, setClaiming] = useState(false);
   const [claimed, setClaimed] = useState<ResumeSummary | null>(null);
@@ -29,20 +32,34 @@ export const ClaimPage: React.FC = () => {
       return;
     }
     if (!token) {
-      setError('This invite is invalid or has expired.');
+      if (!succeededRef.current) setError('This invite is invalid or has expired.');
       return;
     }
-    let alive = true;
+    // Guard against React StrictMode double-invocation consuming the one-time token twice.
+    if (attemptedTokenRef.current === token) return;
+    attemptedTokenRef.current = token;
+
     setClaiming(true);
     setError('');
     api.claimResume(token)
-      .then((r) => { if (alive) setClaimed(r); })
-      .catch((e) => {
-        if (alive) setError(e instanceof ApiError ? e.message : 'This invite is invalid or has expired.');
+      .then((r) => {
+        succeededRef.current = true;
+        setClaimed(r);
+        setError('');
       })
-      .finally(() => { if (alive) setClaiming(false); });
-    return () => { alive = false; };
+      .catch((e) => {
+        if (!succeededRef.current) {
+          setError(e instanceof ApiError ? e.message : 'This invite is invalid or has expired.');
+        }
+      })
+      .finally(() => setClaiming(false));
   }, [authLoading, user, token, navigate]);
+
+  const handleSignOut = async () => {
+    await logout();
+    const next = token ? `/claim?token=${encodeURIComponent(token)}` : '/claim';
+    navigate(`/login?next=${encodeURIComponent(next)}`);
+  };
 
   if (authLoading || (!user && !error)) {
     return (
@@ -64,7 +81,12 @@ export const ClaimPage: React.FC = () => {
             <p className="text-sm text-muted-foreground">
               You are currently signed in as {user.role}. Sign out and sign in with a candidate account to claim this resume.
             </p>
-            <Button asChild variant="outline"><Link to={`/${user.role}/dashboard`}>Go to dashboard</Link></Button>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline"><Link to={`/${user.role}/dashboard`}>Go to dashboard</Link></Button>
+              <Button type="button" onClick={handleSignOut}>
+                <LogOut className="mr-1.5 h-4 w-4" />Sign out
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -81,7 +103,7 @@ export const ClaimPage: React.FC = () => {
         <CardContent className="space-y-4">
           {claiming && <p className="text-sm text-muted-foreground">Claiming your resume...</p>}
 
-          {error && (
+          {error && !claimed && (
             <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>{error}</span>
@@ -93,18 +115,18 @@ export const ClaimPage: React.FC = () => {
               <div className="flex items-start gap-2 rounded-md border border-green-500/40 bg-green-500/10 p-3 text-sm text-green-700 dark:text-green-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>
-                  Resume <strong>{claimed.originalName}</strong> is now linked to your account.
-                  Sharing with companies is <strong>off by default</strong> — you can turn it on after reviewing your analysis.
+                  Resume <strong>{claimed.originalName}</strong> was added to your account.
+                  Sharing with companies is <strong>OFF</strong> by default — you can turn it on from your resume report when ready.
                 </span>
               </div>
-              <div className="flex gap-2">
-                <Button asChild><Link to="/candidate/analyses/new">Analyze for a role</Link></Button>
+              <div className="flex flex-wrap gap-2">
+                <Button asChild><Link to="/candidate/analyses/new">Go to resume &amp; analysis</Link></Button>
                 <Button asChild variant="outline"><Link to="/candidate/dashboard">Dashboard</Link></Button>
               </div>
             </div>
           )}
 
-          {error && (
+          {error && !claimed && (
             <Button asChild variant="outline"><Link to="/candidate/dashboard">Back to dashboard</Link></Button>
           )}
         </CardContent>
