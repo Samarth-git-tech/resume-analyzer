@@ -10,6 +10,9 @@ import roleRoutes from './routes/roles';
 import resumeRoutes from './routes/resumes';
 import analysisRoutes from './routes/analyses';
 import adminRoutes from './routes/admin';
+import jobRoutes from './routes/jobs';
+import requestRoutes from './routes/requests';
+import skillRoutes from './routes/skills';
 import { errorHandler } from './middleware/errorHandler';
 
 export const createApp = (): Express => {
@@ -65,6 +68,9 @@ export const createApp = (): Express => {
   app.use('/api/resumes', resumeRoutes);
   app.use('/api/analyses', analysisRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/jobs', jobRoutes);
+  app.use('/api/requests', requestRoutes);
+  app.use('/api/skills', skillRoutes);
 
   // Global Error Handler
   app.use(errorHandler);

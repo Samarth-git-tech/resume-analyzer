@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/User';
 import { env } from '../config/env';
+import { audit } from '../services/auditLog';
 
 const getCookieOptions = () => ({
   httpOnly: true,
@@ -79,6 +80,7 @@ export const login = async (req: Request, res: Response, next: NextFunction): Pr
     );
 
     res.cookie('token', token, getCookieOptions());
+    await audit({ id: user._id.toString(), role: user.role }, 'auth.login', { type: 'user', id: user._id.toString() });
 
     res.status(200).json({
       message: 'Login successful',

@@ -13,9 +13,16 @@ const envSchema = z.object({
   REDIS_URL: z.string().default('redis://localhost:6379'),
   ADMIN_EMAIL: z.string().email().default('admin@resumeanalyzer.com'),
   ADMIN_PASSWORD: z.string().min(8).default('AdminPassword123!'),
-  NLP_SERVICE_URL: z.string().default('http://localhost:8000'),
+  NLP_SERVICE_URL: z.string().default('http://127.0.0.1:8001'),
   NLP_SERVICE_KEY: z.string().default('local_nlp_service_internal_secret_key'),
   UPLOAD_DIR: z.string().default('./uploads'),
+  // Email. Empty SMTP_HOST = emails are printed to the server console instead of being sent.
+  SMTP_HOST: z.string().default(''),
+  SMTP_PORT: z.string().default('1025').transform((val) => parseInt(val, 10)),
+  SMTP_SECURE: z.string().default('false').transform((val) => val === 'true'),
+  SMTP_USER: z.string().default(''),
+  SMTP_PASS: z.string().default(''),
+  SMTP_FROM: z.string().default('Resume Analyzer <no-reply@resumeanalyzer.local>'),
 });
 
 const parsed = envSchema.safeParse(process.env);

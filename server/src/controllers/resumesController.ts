@@ -11,6 +11,8 @@ import { detectFileType, extensionMatchesType, sanitizeFilename } from '../confi
 import { parseResume, analyzeResume, classifyResume, ClassifyResult } from '../services/nlpClient';
 import { findRole } from '../data/roleCatalog';
 import { HttpError } from '../utils/httpError';
+import { audit } from '../services/auditLog';
+import { ContactRequest } from '../models/ContactRequest';
 
 const uploadDir = (): string => path.resolve(env.UPLOAD_DIR);
 
@@ -76,6 +78,7 @@ export const uploadResume = async (req: Request, res: Response, next: NextFuncti
       consent: { shareWithCompanies: false },
     });
 
+    await audit(req.user, 'resume.uploaded', { type: 'resume', id: resume._id as mongoose.Types.ObjectId });
     res.status(201).json({ resume });
   } catch (err) {
     if (storedPath) await fs.unlink(storedPath).catch(() => undefined);
@@ -108,6 +111,11 @@ export const updateConsent = async (req: Request, res: Response, next: NextFunct
     const resume = await loadOwnedResume(req);
     resume.consent = { shareWithCompanies, grantedAt: shareWithCompanies ? new Date() : undefined };
     await resume.save();
+    if (!shareWithCompanies) {
+      // Withdrawing consent also withdraws anything still waiting for an answer.
+      await ContactRequest.updateMany({ resume: resume._id, status: 'pending' }, { $set: { status: 'cancelled', respondedAt: new Date() } });
+    }
+    await audit(req.user, shareWithCompanies ? 'consent.granted' : 'consent.revoked', { type: 'resume', id: resume._id as mongoose.Types.ObjectId });
     res.json({ resume });
   } catch (err) {
     if (err instanceof z.ZodError) {
@@ -123,7 +131,9 @@ export const deleteResume = async (req: Request, res: Response, next: NextFuncti
     const resume = await loadOwnedResume(req);
     await fs.unlink(path.join(uploadDir(), resume.storedName)).catch(() => undefined);
     await Analysis.deleteMany({ resume: resume._id, owner: req.user!.id });
+    await ContactRequest.updateMany({ resume: resume._id, status: 'pending' }, { $set: { status: 'cancelled', respondedAt: new Date() } });
     await resume.deleteOne();
+    await audit(req.user, 'resume.deleted', { type: 'resume', id: resume._id as mongoose.Types.ObjectId });
     res.json({ message: 'Resume and its analyses were deleted.' });
   } catch (err) {
     next(err);
@@ -156,6 +166,35 @@ export const analyzeResumeForRole = async (req: Request, res: Response, next: Ne
       suggestions: result.suggestions,
     });
     res.status(201).json({ analysis });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const claimSchema = z.object({ token: z.string().trim().regex(/^[0-9a-f]{64}$/i) });
+
+/**
+ * A candidate claims an admin-uploaded resume with the one-time invite token.
+ * One atomic update: only an unclaimed, unexpired admin resume matches, so two people can never both win.
+ * Every failure is the same 404, so a token cannot be probed. Consent stays OFF; the candidate decides next.
+ */
+export const claimResume = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const body = claimSchema.safeParse(req.body);
+    const invalid = new HttpError(404, 'This invite is invalid or has expired.', 'INVALID_INVITE');
+    if (!body.success) throw invalid;
+    const hash = crypto.createHash('sha256').update(body.data.token.toLowerCase()).digest('hex');
+    const resume = await Resume.findOneAndUpdate(
+      { inviteTokenHash: hash, source: 'admin', owner: { $exists: false }, inviteExpiresAt: { $gt: new Date() } },
+      {
+        $set: { owner: new mongoose.Types.ObjectId(req.user!.id), 'consent.shareWithCompanies': false },
+        $unset: { inviteTokenHash: '', inviteExpiresAt: '' },
+      },
+      { new: true }
+    );
+    if (!resume) throw invalid;
+    await audit(req.user, 'resume.claimed', { type: 'resume', id: resume._id as mongoose.Types.ObjectId });
+    res.json({ resume });
   } catch (err) {
     next(err);
   }

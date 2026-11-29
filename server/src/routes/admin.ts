@@ -13,6 +13,7 @@ import {
   createInvite,
   getStats,
 } from '../controllers/adminController';
+import { listAudit } from '../controllers/auditController';
 
 const router = Router();
 router.use(authenticate, authorizeRoles('admin'));
@@ -25,5 +26,6 @@ router.get('/review', listReview);
 router.get('/batches', listBatches);
 router.get('/batches/:id', getBatch);
 router.get('/stats', getStats);
+router.get('/audit', listAudit);
 
 export default router;

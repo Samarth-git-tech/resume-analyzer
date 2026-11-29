@@ -10,12 +10,14 @@ import {
   updateConsent,
   deleteResume,
   analyzeResumeForRole,
+  claimResume,
 } from '../controllers/resumesController';
 
 const router = Router();
 router.use(authenticate, authorizeRoles('candidate'));
 
 router.post('/', uploadLimiter, upload.single('file'), uploadResume);
+router.post('/claim', claimResume);
 router.get('/', listResumes);
 router.get('/:id', getResume);
 router.patch('/:id/consent', updateConsent);

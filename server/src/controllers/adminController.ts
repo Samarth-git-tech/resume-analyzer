@@ -11,6 +11,7 @@ import { DOMAINS, isDomain } from '../data/domains';
 import { assertQueueAvailable, enqueueIngest } from '../services/ingestQueue';
 import { IngestJobData } from '../services/ingestProcessor';
 import { HttpError } from '../utils/httpError';
+import { audit } from '../services/auditLog';
 
 const ALLOWED_EXTENSIONS = new Set(['pdf', 'docx', 'txt']);
 const INVITE_DAYS = 30;
@@ -110,6 +111,7 @@ export const bulkUpload = async (req: Request, res: Response, next: NextFunction
       }
     }
 
+    await audit(req.user, 'batch.created', { type: 'batch', id: batch._id as mongoose.Types.ObjectId }, { files: files.length });
     const counts = (await countsFor([batch._id as mongoose.Types.ObjectId])).get(String(batch._id))!;
     res.status(202).json({ batch: summarize(batch, counts, 0) });
   } catch (err) {
@@ -238,6 +240,7 @@ export const correctDomain = async (req: Request, res: Response, next: NextFunct
     resume.domainReviewedAt = new Date();
     resume.status = 'ready';
     await resume.save();
+    await audit(req.user, 'resume.domain_corrected', { type: 'resume', id: resume._id as mongoose.Types.ObjectId }, { domain: body.data.domain });
     res.json({ resume });
   } catch (err) {
     next(err);
@@ -258,6 +261,7 @@ export const createInvite = async (req: Request, res: Response, next: NextFuncti
     resume.inviteTokenHash = crypto.createHash('sha256').update(token).digest('hex');
     resume.inviteExpiresAt = new Date(Date.now() + INVITE_DAYS * 24 * 3600 * 1000);
     await resume.save();
+    await audit(req.user, 'resume.invite_created', { type: 'resume', id: resume._id as mongoose.Types.ObjectId });
 
     res.status(201).json({ inviteToken: token, expiresAt: resume.inviteExpiresAt });
   } catch (err) {
