@@ -53,10 +53,10 @@ export const scoreMatch = (job: JobLike, resume: ResumeLike): MatchResult => {
   const niceRatio = job.niceToHaveSkills.length ? nice.matched.length / job.niceToHaveSkills.length : 0;
 
   const raw = job.niceToHaveSkills.length
-    ? 0.7 * requiredRatio + 0.2 * niceRatio + 0.1 * domainValue
-    : 0.85 * requiredRatio + 0.15 * domainValue;
+    ? 70 * requiredRatio + 20 * niceRatio + 10 * domainValue
+    : 85 * requiredRatio + 15 * domainValue;
 
-  return { score: Math.round(raw * 100), required, nice, domainMatch };
+  return { score: Math.round(raw), required, nice, domainMatch };
 };
 
 /**
