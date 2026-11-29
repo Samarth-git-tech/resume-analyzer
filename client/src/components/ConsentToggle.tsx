@@ -7,7 +7,7 @@ export const ConsentToggle: React.FC<Props> = ({ checked, disabled, onChange }) 
     <div>
       <p className="font-medium">Share my profile with companies</p>
       <p className="mt-1 text-sm text-muted-foreground">
-        Off by default. When on, companies can see an anonymized card (skills and domain, no name, email or phone).
+        Off by default. When on, your resume is visible to companies as an anonymous card (skills and domain only — no name, email, phone or file name).
         Your contact details are only shared if you accept a contact request. You can turn this off at any time.
       </p>
     </div>

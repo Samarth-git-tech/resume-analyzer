@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Sun, Moon, FileText, User, LogOut } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
@@ -29,6 +29,23 @@ export const CandidateLayout: React.FC = () => {
               <span className="font-bold text-lg tracking-tight">Resume Analyzer</span>
             </Link>
             <Badge variant="secondary" className="hidden sm:inline-flex">Candidate Portal</Badge>
+            <nav className="hidden items-center space-x-1 md:flex" aria-label="Candidate">
+              {[
+                ['/candidate/dashboard', 'Dashboard'],
+                ['/candidate/analyses/new', 'New analysis'],
+                ['/candidate/requests', 'Requests'],
+              ].map(([to, label]) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    `rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent ${isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground'}`
+                  }
+                >
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
           </div>
 
           <div className="flex items-center space-x-3">

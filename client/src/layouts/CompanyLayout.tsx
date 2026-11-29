@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { Sun, Moon, Building2, User, LogOut, AlertCircle } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
@@ -39,6 +39,23 @@ export const CompanyLayout: React.FC = () => {
             <Badge variant="secondary" className="hidden sm:inline-flex">
               Company: {user?.companyName || 'Employer'}
             </Badge>
+            <nav className="hidden items-center space-x-1 md:flex" aria-label="Company">
+              {[
+                ['/company/dashboard', 'Dashboard'],
+                ['/company/jobs', 'Jobs'],
+                ['/company/requests', 'Requests'],
+              ].map(([to, label]) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    `rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent ${isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground'}`
+                  }
+                >
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
           </div>
 
           <div className="flex items-center space-x-3">

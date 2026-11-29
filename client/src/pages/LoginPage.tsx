@@ -1,14 +1,26 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { AlertCircle } from 'lucide-react';
 
+function safeNextPath(raw: string | null, fallback: string): string {
+  if (!raw) return fallback;
+  let decoded = raw;
+  try { decoded = decodeURIComponent(raw); } catch { return fallback; }
+  if (!decoded.startsWith('/') || decoded.startsWith('//') || decoded.includes('\\') || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(decoded)) {
+    return fallback;
+  }
+  return decoded;
+}
+
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const rawNext = searchParams.get('next');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,9 +38,9 @@ export const LoginPage: React.FC = () => {
       const meRes = await fetch('/api/auth/me');
       if (meRes.ok) {
         const { user } = await meRes.json();
-        navigate(`/${user.role}/dashboard`);
+        navigate(safeNextPath(rawNext, `/${user.role}/dashboard`));
       } else {
-        navigate('/');
+        navigate(safeNextPath(rawNext, '/'));
       }
     } catch (err: any) {
       setError(err.message || 'Login failed. Please check your credentials.');
@@ -90,7 +102,7 @@ export const LoginPage: React.FC = () => {
             </Button>
             <p className="text-center text-sm text-muted-foreground">
               Don't have an account?{' '}
-              <Link to="/register" className="text-primary underline-offset-4 hover:underline font-medium">
+              <Link to={rawNext ? `/register?next=${encodeURIComponent(rawNext)}` : '/register'} className="text-primary underline-offset-4 hover:underline font-medium">
                 Create an account
               </Link>
             </p>

@@ -67,6 +67,12 @@ export const api = {
   analyses: () => request<{ analyses: Analysis[] }>('/analyses').then((r) => r.analyses),
   analysis: (id: string) => request<{ analysis: Analysis }>(`/analyses/${id}`).then((r) => r.analysis),
   pdfUrl: (id: string) => `/api/analyses/${id}/pdf`,
+  skills: () => request<{ skills: SkillEntry[] }>('/skills').then((r) => r.skills),
+  requests: () => request<{ requests: CandidateRequest[] }>('/requests').then((r) => r.requests),
+  respondToRequest: (id: string, accept: boolean) =>
+    request<{ request: { id: string; status: RequestStatus; respondedAt: string } }>(`/requests/${id}/respond`, json('POST', { accept })).then((r) => r.request),
+  claimResume: (token: string) =>
+    request<{ resume: ResumeSummary }>('/resumes/claim', json('POST', { token })).then((r) => r.resume),
 };
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -103,6 +109,7 @@ export interface BatchItemInfo {
 }
 export interface AdminResume extends ResumeSummary {
   source: 'candidate' | 'admin';
+  owner?: string;
   domainSource?: 'nlp' | 'admin';
 }
 export interface AdminList { resumes: AdminResume[]; total: number; page: number; limit: number }
@@ -137,4 +144,95 @@ export const adminApi = {
     request<AdminList>(`/admin/resumes${query(p)}`),
   setDomain: (resumeId: string, domain: string) =>
     request<{ resume: AdminResume }>(`/admin/resumes/${resumeId}/domain`, json('PATCH', { domain })).then((r) => r.resume),
+  createInvite: (resumeId: string) =>
+    request<{ inviteToken: string; expiresAt: string }>(`/admin/resumes/${resumeId}/invite`, { method: 'POST' }),
+  audit: (p: { page?: number; limit?: number; action?: string }) =>
+    request<AuditPageResponse>(`/admin/audit${query(p)}`),
+};
+
+/* ------------------------------------------------------------------ company & shared (Phase 6) */
+
+export interface SkillEntry { name: string; category: string; ambiguous?: boolean }
+export type RequestStatus = 'pending' | 'accepted' | 'declined' | 'cancelled';
+
+export interface JobProfile {
+  _id: string;
+  title: string;
+  domain: string;
+  requiredSkills: string[];
+  niceToHaveSkills: string[];
+  description?: string;
+  status: 'open' | 'closed';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MatchCard {
+  code: string;
+  score: number;
+  domainMatch: 'primary' | 'secondary' | 'none';
+  primaryDomain: string | null;
+  completeness: number;
+  skills: string[];
+  required: { matched: string[]; missing: string[] };
+  nice: { matched: string[]; missing: string[] };
+  requestStatus: RequestStatus | null;
+}
+
+export interface CompanyRequest {
+  id: string;
+  jobId: string;
+  jobTitle: string;
+  code: string;
+  message: string;
+  status: RequestStatus;
+  createdAt: string;
+  respondedAt: string | null;
+  contact?: { name: string; email: string };
+}
+
+export interface CandidateRequest {
+  id: string;
+  companyName: string;
+  jobTitle: string;
+  resumeName: string;
+  message: string;
+  status: RequestStatus;
+  createdAt: string;
+  respondedAt: string | null;
+}
+
+export interface AuditEntry {
+  _id: string;
+  actor?: string;
+  actorRole: string;
+  action: string;
+  targetType: string;
+  targetId?: string;
+  metadata: Record<string, string | number | boolean>;
+  createdAt: string;
+}
+
+export interface AuditPageResponse {
+  entries: AuditEntry[];
+  total: number;
+  page: number;
+  pages: number;
+  actions: string[];
+}
+
+export const companyApi = {
+  jobs: () => request<{ jobs: JobProfile[] }>('/jobs').then((r) => r.jobs),
+  job: (id: string) => request<{ job: JobProfile }>(`/jobs/${id}`).then((r) => r.job),
+  createJob: (body: { title: string; domain: string; requiredSkills: string[]; niceToHaveSkills: string[]; description?: string }) =>
+    request<{ job: JobProfile }>('/jobs', json('POST', body)).then((r) => r.job),
+  updateJob: (id: string, body: Partial<{ title: string; domain: string; requiredSkills: string[]; niceToHaveSkills: string[]; description?: string }>) =>
+    request<{ job: JobProfile }>(`/jobs/${id}`, json('PATCH', body)).then((r) => r.job),
+  closeJob: (id: string) => request<{ job: JobProfile }>(`/jobs/${id}/close`, { method: 'POST' }).then((r) => r.job),
+  matches: (jobId: string) => request<{ job: JobProfile; matches: MatchCard[] }>(`/jobs/${jobId}/matches`),
+  sendRequest: (jobId: string, code: string, message: string) =>
+    request<{ request: { id: string; status: RequestStatus; code: string } }>(`/jobs/${jobId}/requests`, json('POST', { code, message })).then((r) => r.request),
+  requests: () => request<{ requests: CompanyRequest[] }>('/requests').then((r) => r.requests),
+  request: (id: string) => request<{ request: CompanyRequest }>(`/requests/${id}`).then((r) => r.request),
+  cancelRequest: (id: string) => request<{ request: { id: string; status: RequestStatus } }>(`/requests/${id}/cancel`, { method: 'POST' }).then((r) => r.request),
 };

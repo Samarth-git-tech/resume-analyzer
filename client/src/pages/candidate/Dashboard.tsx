@@ -1,21 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileUp, Award, Clock, ShieldCheck } from 'lucide-react';
+import { FileUp, Award, Clock, ShieldCheck, Inbox } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { api, Analysis, ResumeSummary } from '@/lib/api';
 
 export const CandidateDashboard: React.FC = () => {
   const { user } = useAuth();
   const [analyses, setAnalyses] = useState<Analysis[]>([]);
   const [resumes, setResumes] = useState<ResumeSummary[]>([]);
+  const [pendingRequests, setPendingRequests] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    Promise.all([api.analyses(), api.resumes()])
-      .then(([a, r]) => { setAnalyses(a); setResumes(r); })
+    Promise.all([api.analyses(), api.resumes(), api.requests().catch(() => [])])
+      .then(([a, r, reqs]) => {
+        setAnalyses(a);
+        setResumes(r);
+        setPendingRequests(reqs.filter((x) => x.status === 'pending').length);
+      })
       .catch(() => setError('Could not load your history.'))
       .finally(() => setLoading(false));
   }, []);
@@ -30,7 +36,16 @@ export const CandidateDashboard: React.FC = () => {
           <h1 className="text-3xl font-bold tracking-tight">Welcome, {user?.name}</h1>
           <p className="text-muted-foreground">Review your resume analyses and manage profile sharing.</p>
         </div>
-        <Button asChild><Link to="/candidate/analyses/new"><FileUp className="mr-2 h-4 w-4" />New analysis</Link></Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link to="/candidate/requests">
+              <Inbox className="mr-2 h-4 w-4" />
+              Requests
+              {pendingRequests > 0 && <Badge className="ml-2">{pendingRequests}</Badge>}
+            </Link>
+          </Button>
+          <Button asChild><Link to="/candidate/analyses/new"><FileUp className="mr-2 h-4 w-4" />New analysis</Link></Button>
+        </div>
       </div>
 
       {error && <div role="alert" className="rounded-md border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}

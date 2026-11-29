@@ -35,6 +35,7 @@ export const AdminLayout: React.FC = () => {
                 ['/admin/bulk-upload', 'Bulk upload'],
                 ['/admin/review', 'Review'],
                 ['/admin/resumes', 'Resumes'],
+                ['/admin/audit', 'Audit log'],
               ].map(([to, label]) => (
                 <NavLink
                   key={to}

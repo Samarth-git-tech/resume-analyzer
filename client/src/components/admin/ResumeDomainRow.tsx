@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, Link2, Copy } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { adminApi, AdminResume, DOMAINS, ApiError } from '@/lib/api';
@@ -15,6 +15,9 @@ export const ResumeDomainRow: React.FC<Props> = ({ resume, onSaved }) => {
   const [domain, setDomain] = useState<string>(resume.primaryDomain ?? 'Other');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [inviteBusy, setInviteBusy] = useState(false);
+  const [inviteUrl, setInviteUrl] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const save = async () => {
     setBusy(true);
@@ -28,7 +31,28 @@ export const ResumeDomainRow: React.FC<Props> = ({ resume, onSaved }) => {
     }
   };
 
+  const createInvite = async () => {
+    setInviteBusy(true);
+    setError('');
+    try {
+      const { inviteToken } = await adminApi.createInvite(resume._id);
+      setInviteUrl(`${window.location.origin}/claim?token=${inviteToken}`);
+      setCopied(false);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : 'Could not create invite link.');
+    } finally {
+      setInviteBusy(false);
+    }
+  };
+
+  const copyInvite = async () => {
+    if (!inviteUrl) return;
+    await navigator.clipboard.writeText(inviteUrl);
+    setCopied(true);
+  };
+
   const changed = domain !== resume.primaryDomain || resume.status === 'needs_review';
+  const canInvite = resume.source === 'admin' && !resume.owner;
 
   return (
     <li className="space-y-3 py-4">
@@ -53,8 +77,31 @@ export const ResumeDomainRow: React.FC<Props> = ({ resume, onSaved }) => {
           <Button size="sm" onClick={save} disabled={busy || !changed}>
             <Check className="mr-1 h-4 w-4" />{busy ? 'Saving...' : 'Confirm'}
           </Button>
+          {canInvite && (
+            <Button size="sm" variant="outline" onClick={createInvite} disabled={inviteBusy}>
+              <Link2 className="mr-1 h-4 w-4" />{inviteBusy ? 'Creating...' : 'Create invite link'}
+            </Button>
+          )}
         </div>
       </div>
+
+      {inviteUrl && (
+        <div className="rounded-md border bg-muted/50 p-3 space-y-1.5">
+          <p className="text-xs font-medium">One-time claim link (shown once — copy it now):</p>
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              readOnly
+              aria-label="Invite claim link"
+              value={inviteUrl}
+              className="flex-1 rounded border bg-background px-2 py-1 font-mono text-xs"
+            />
+            <Button size="sm" variant="secondary" onClick={copyInvite}>
+              <Copy className="mr-1 h-3.5 w-3.5" />{copied ? 'Copied' : 'Copy'}
+            </Button>
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-xs text-muted-foreground">Classifier:</span>

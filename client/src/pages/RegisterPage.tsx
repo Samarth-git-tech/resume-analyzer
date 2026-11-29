@@ -1,14 +1,26 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { AlertCircle, User, Building2 } from 'lucide-react';
 
+function safeNextPath(raw: string | null, fallback: string): string {
+  if (!raw) return fallback;
+  let decoded = raw;
+  try { decoded = decodeURIComponent(raw); } catch { return fallback; }
+  if (!decoded.startsWith('/') || decoded.startsWith('//') || decoded.includes('\\') || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(decoded)) {
+    return fallback;
+  }
+  return decoded;
+}
+
 export const RegisterPage: React.FC = () => {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const rawNext = searchParams.get('next');
 
   const [role, setRole] = useState<'candidate' | 'company'>('candidate');
   const [name, setName] = useState('');
@@ -43,7 +55,7 @@ export const RegisterPage: React.FC = () => {
         companyName: role === 'company' ? companyName : undefined,
       });
 
-      navigate(`/${role}/dashboard`);
+      navigate(safeNextPath(rawNext, `/${role}/dashboard`));
     } catch (err: any) {
       setError(err.message || 'Registration failed. Please check your information.');
     } finally {
@@ -168,7 +180,7 @@ export const RegisterPage: React.FC = () => {
             </Button>
             <p className="text-center text-sm text-muted-foreground">
               Already have an account?{' '}
-              <Link to="/login" className="text-primary underline-offset-4 hover:underline font-medium">
+              <Link to={rawNext ? `/login?next=${encodeURIComponent(rawNext)}` : '/login'} className="text-primary underline-offset-4 hover:underline font-medium">
                 Sign in
               </Link>
             </p>
