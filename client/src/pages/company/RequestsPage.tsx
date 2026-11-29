@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, XCircle } from 'lucide-react';
+import { Check, Copy, Mail, XCircle } from 'lucide-react';
 import { ApiError, companyApi, CompanyRequest } from '@/lib/api';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,29 @@ export const CompanyRequestsPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  /** Clipboard API where available, otherwise a temporary textarea (works on plain http too). */
+  const copyEmail = async (id: string, email: string) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 2000);
+    } catch {
+      setError('Could not copy. Select the email address and copy it manually.');
+    }
+  };
 
   useEffect(() => {
     (async () => {
@@ -90,12 +113,24 @@ export const CompanyRequestsPage: React.FC = () => {
                   <p className="text-sm">{r.message}</p>
                   {r.status === 'accepted' && contact && (
                     <div className="rounded-md border bg-muted/40 p-3 text-sm flex flex-wrap items-center justify-between gap-2">
-                      <div>
+                      <div className="select-text">
                         <span className="font-medium">{contact.name}</span> · <span>{contact.email}</span>
                       </div>
-                      <Button asChild size="sm" variant="outline">
-                        <a href={`mailto:${contact.email}`}><Mail className="mr-1.5 h-4 w-4" />Email candidate</a>
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" onClick={() => copyEmail(r.id, contact.email)}>
+                          {copiedId === r.id ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
+                          {copiedId === r.id ? 'Copied' : 'Copy email'}
+                        </Button>
+                        <Button asChild size="sm" variant="ghost">
+                          <a
+                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}&su=${encodeURIComponent(r.jobTitle)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Mail className="mr-1.5 h-4 w-4" />Compose in Gmail
+                          </a>
+                        </Button>
+                      </div>
                     </div>
                   )}
                 </CardContent>
