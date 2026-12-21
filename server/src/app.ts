@@ -74,6 +74,7 @@ export const createApp = (): Express => {
 
   // Global Error Handler
   app.use(errorHandler);
+  app.set('trust proxy', 1);
 
   return app;
 };

@@ -10,6 +10,7 @@ node_modules/
 .env.test.local
 .env.production.local
 *.env
+.env.prod
 
 # Keep example files
 !.env.example
@@ -77,3 +78,7 @@ docker_data/
 
 
 server/uploads/
+
+e2e/node_modules/
+e2e/playwright-report/
+e2e/test-results/

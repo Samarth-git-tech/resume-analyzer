@@ -76,7 +76,36 @@ cp .env.example .env
 npm run dev
 ```
 
+### 2. Start the NLP Service (Python)
+
+The backend needs this service to read resumes. Use Python 3.12.
+
+```powershell
+cd nlp-service
+python -m venv .venv                 # first time only
+.\.venv\Scripts\activate             # Windows (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt      # first time only
+copy .env.example .env               # first time only, then edit .env (see below)
+uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
+```
+
+In `nlp-service/.env`, set `NLP_SERVICE_KEY` to a random string of at least 32 characters and `PORT=8001`. Put the **same key** in `server/.env` as `NLP_SERVICE_KEY`, because the backend sends it to the service with every request. Check that it is running at http://127.0.0.1:8001/health. In development, API docs are at http://127.0.0.1:8001/docs. Run the NLP tests with `pytest`.
+
+
+
 Open `http://localhost:5173` in your browser.
+
+## Services & Ports
+
+| Service | URL / address |
+|---|---|
+| Frontend client | http://localhost:5173 |
+| Backend API | http://localhost:5000 |
+| NLP service | http://127.0.0.1:8001 |
+| **Mailpit (test inbox)** | **http://localhost:8025** |
+| Mailpit SMTP | localhost:1025 |
+| MongoDB | localhost:27017 |
+| Redis | localhost:6379 |
 
 ## Security and Privacy Principles
 

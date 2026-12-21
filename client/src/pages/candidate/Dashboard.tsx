@@ -29,6 +29,15 @@ export const CandidateDashboard: React.FC = () => {
   const latest = analyses[0];
   const sharing = resumes.filter((r) => r.consent.shareWithCompanies).length;
 
+  const toggle = async (r: ResumeSummary) => {
+    try {
+      const updated = await api.setConsent(r._id, !r.consent.shareWithCompanies);
+      setResumes((list) => list.map((x) => (x._id === r._id ? { ...x, consent: updated.consent } : x)));
+    } catch {
+      setError('Could not update sharing.');
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
@@ -66,7 +75,7 @@ export const CandidateDashboard: React.FC = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{sharing > 0 ? `On for ${sharing} resume${sharing > 1 ? 's' : ''}` : 'Off'}</div>
-            <p className="mt-1 text-xs text-muted-foreground">Off by default. You control it per resume on each report.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Off by default. You control it per resume below or on each report.</p>
           </CardContent>
         </Card>
         <Card>
@@ -79,6 +88,39 @@ export const CandidateDashboard: React.FC = () => {
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Your resumes</CardTitle>
+          <CardDescription>Uploaded and claimed resumes. Sharing with companies is off until you turn it on.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {loading ? (
+            <p className="text-sm text-muted-foreground">Loading...</p>
+          ) : resumes.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No resumes yet.</p>
+          ) : (
+            <ul className="divide-y">
+              {resumes.map((r) => (
+                <li key={r._id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium">{r.originalName}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {r.primaryDomain ?? 'Domain unknown'} · {r.skills.length} skills · sharing {r.consent.shareWithCompanies ? 'ON' : 'OFF'}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button size="sm" variant="outline" onClick={() => toggle(r)}>
+                      {r.consent.shareWithCompanies ? 'Stop sharing' : 'Share with companies'}
+                    </Button>
+                    <Button size="sm" asChild><Link to="/candidate/analyses/new">Analyze</Link></Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader><CardTitle>History</CardTitle><CardDescription>Your most recent reports.</CardDescription></CardHeader>
