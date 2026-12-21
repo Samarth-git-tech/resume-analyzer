@@ -42,20 +42,20 @@ This document tracks implementation status across the 7 build phases defined in 
   - Created 50 labelled synthetic resumes in `samples/labelled/` (including 8 hard cases) and a 30-resume messy/indirect holdout set in `samples/labelled_holdout/`, plus `samples/evaluate_classifier.py` (`--dir` support).
   - Evaluation results: `50/50` (`100.0%`) on the main set and `29/30` (`96.7%`) on the holdout set; 34 pytest tests passing.
 
-- [ ] **Phase 5: Bulk Ingestion and Admin (Day 7)**
+- [x] **Phase 5: Bulk Ingestion and Admin (Day 7)**
   - BullMQ + Redis background workers with retries and concurrency.
   - Bulk upload API supporting up to 300 resumes.
   - Admin dashboard with real-time progress bar, domain distribution chart, and review queue.
 
-- [ ] **Phase 6: Company Matching and Consent (Days 8 to 9)**
-  - Job profile builder and weighted match scoring engine.
-  - Anonymized candidate cards for employers.
-  - Contact request workflow and audit logging.
-  - Transactional email notifications via Nodemailer.
+- [x] **Phase 6: Company Matching and Consent (Days 8 to 9)**
+  - Job profile builder and weighted match scoring engine (70/20/10 with nice-to-have, 85/15 without).
+  - Anonymized candidate cards (`XXXX-XXXX` per-company HMAC codes) for employers.
+  - Contact request workflow, one-time invite claim flow, append-only audit logging, and 23 new privacy invariant tests (106 server tests total).
+  - Transactional email notifications via Nodemailer (Mailpit in dev/prod).
 
-- [ ] **Phase 7: Polish, Tests and Deployment (Day 10)**
-  - Playwright end-to-end smoke tests.
-  - End-to-end seed script (1 admin, 3 companies, sample resumes).
-  - Production Dockerfiles and multi-container deployment configuration.
-  - Demo script and documentation finalization.
+- [x] **Phase 7: Polish, Tests and Deployment (Day 10)**
+  - Playwright end-to-end tests (`e2e/`: 8/8 passing on both dev and production Docker stacks).
+  - Idempotent seed script (`npm run seed`: 1 admin, 2 companies, 3 candidates, 2 unclaimed admin resumes).
+  - Production Dockerfiles (`server/`, `client/`, `nlp-service/`) and `docker-compose.prod.yml` verified healthy.
+  - Demo script (`docs/DEMO.md`), privacy documentation (`docs/PRIVACY.md`), and `README.md` finalized.
 
