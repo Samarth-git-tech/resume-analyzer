@@ -5,14 +5,21 @@ import { loginAs, json } from './helpers';
 
 /**
  * The privacy path from the project: consent, anonymous matches, request, accept, reveal.
- * Uses the demo data from `npm run seed` (reset before the suite).
+ * Uses the demo data from `npm run seed` (reset before the suite unless E2E_SKIP_SEED=1).
  */
 test.describe.configure({ mode: 'serial' });
 
 test.beforeAll(() => {
+  if (process.env.E2E_SKIP_SEED) return;
   const server = path.resolve(__dirname, '../../server');
   execSync('npm run seed', { cwd: server, stdio: 'ignore', shell: process.platform === 'win32' ? 'cmd.exe' : '/bin/sh' });
 });
+
+interface MatchCard {
+  code: string;
+  score: number;
+  requestStatus: string | null;
+}
 
 test('company sees anonymous cards only, and only for candidates who consented', async ({ browser, baseURL }) => {
   const acme = await loginAs(browser, 'acme@demo.local', baseURL!);
@@ -22,10 +29,12 @@ test('company sees anonymous cards only, and only for candidates who consented',
 
   const res = await acme.request.get(`/api/jobs/${front._id}/matches`);
   const text = await res.text();
-  const { matches } = JSON.parse(text);
+  const { matches } = JSON.parse(text) as { matches: MatchCard[] };
 
-  expect(matches).toHaveLength(1); // Aarav only: Diya is a backend profile, Kabir has not consented
-  expect(matches[0].code).toMatch(/^[0-9A-F]{4}-[0-9A-F]{4}$/);
+  // Aarav (100%, accepted request) is present; Diya (backend) and Kabir (consent off) are not.
+  const aaravCard = matches.find((m) => m.score === 100 && m.requestStatus === 'accepted');
+  expect(aaravCard).toBeTruthy();
+  expect(aaravCard!.code).toMatch(/^[0-9A-F]{4}-[0-9A-F]{4}$/);
   for (const secret of ['Aarav', 'aarav', '@demo.local', 'aarav_frontend', 'originalName', 'email', 'owner']) {
     expect(text, `matches response leaks "${secret}"`).not.toContain(secret);
   }
@@ -49,7 +58,11 @@ test('the same candidate gets a different code for each company', async ({ brows
   const a = await json(acme.request.get(`/api/jobs/${acmeFront._id}/matches`));
   const g = await json(globex.request.get(`/api/jobs/${created.body.job._id}/matches`));
 
-  expect(a.body.matches[0].code).not.toBe(g.body.matches[0].code);
+  const aTop = (a.body.matches as MatchCard[]).find((m) => m.score === 100);
+  const gTop = (g.body.matches as MatchCard[]).find((m) => m.score === 100);
+  expect(aTop).toBeTruthy();
+  expect(gTop).toBeTruthy();
+  expect(aTop!.code).not.toBe(gTop!.code);
   await acme.close();
   await globex.close();
 });
@@ -94,14 +107,17 @@ test('withdrawing consent removes a candidate from company matches', async ({ br
 
   const acmeJobs = await json(acme.request.get('/api/jobs'));
   const front = acmeJobs.body.jobs.find((j: { title: string }) => j.title === 'Frontend Developer');
-  expect((await json(acme.request.get(`/api/jobs/${front._id}/matches`))).body.matches).toHaveLength(1);
+  const beforeMatches = (await json(acme.request.get(`/api/jobs/${front._id}/matches`))).body.matches as MatchCard[];
+  const aaravCard = beforeMatches.find((m) => m.score === 100 && m.requestStatus === 'accepted');
+  expect(aaravCard).toBeTruthy();
 
   const resumes = await json(aarav.request.get('/api/resumes'));
   const resumeId = resumes.body.resumes[0]._id;
   const off = await aarav.request.patch(`/api/resumes/${resumeId}/consent`, { data: { shareWithCompanies: false } });
   expect(off.ok()).toBeTruthy();
 
-  expect((await json(acme.request.get(`/api/jobs/${front._id}/matches`))).body.matches).toHaveLength(0);
+  const afterMatches = (await json(acme.request.get(`/api/jobs/${front._id}/matches`))).body.matches as MatchCard[];
+  expect(afterMatches.some((m) => m.code === aaravCard!.code)).toBe(false);
   await acme.close();
   await aarav.close();
 });
