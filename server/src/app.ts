@@ -17,6 +17,7 @@ import { errorHandler } from './middleware/errorHandler';
 
 export const createApp = (): Express => {
   const app = express();
+  app.set('trust proxy', 1);
 
   // Secure HTTP Headers
   app.use(helmet());
