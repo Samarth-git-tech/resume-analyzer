@@ -67,6 +67,14 @@ export const MatchesPage: React.FC = () => {
           <p className="text-muted-foreground">
             Candidates are shown only as anonymous codes until they accept a contact request.
           </p>
+          {job && (
+            <p className="text-xs text-muted-foreground mt-1">
+              Score formula:{' '}
+              {job.niceToHaveSkills.length > 0
+                ? '70% required skills + 20% nice-to-have skills + 10% domain'
+                : '85% required skills + 15% domain (no nice-to-have skills set)'}
+            </p>
+          )}
         </div>
       </div>
 
@@ -87,17 +95,25 @@ export const MatchesPage: React.FC = () => {
                 <div>
                   <CardTitle className="font-mono text-lg">{m.code}</CardTitle>
                   <CardDescription>
-                    {m.primaryDomain ? `${m.primaryDomain} (${m.domainMatch} match)` : 'Domain unclassified'} · Completeness {m.completeness}%
+                    {m.primaryDomain ? `${m.primaryDomain} (${m.domainMatch} match)` : 'Unclassified (no domain bonus)'} · Completeness {m.completeness}%
                   </CardDescription>
                 </div>
-                <ScoreGauge value={m.score} label="Match" />
+                <div
+                  title={
+                    job && job.niceToHaveSkills.length > 0
+                      ? '70% required skills + 20% nice-to-have skills + 10% domain'
+                      : '85% required skills + 15% domain'
+                  }
+                >
+                  <ScoreGauge value={m.score} label="Match" />
+                </div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
                   <p className="text-xs font-medium text-muted-foreground mb-1.5">Required skills</p>
                   <div className="flex flex-wrap gap-1.5">
                     {m.required.matched.map((s) => <Badge key={s} variant="default">{s}</Badge>)}
-                    {m.required.missing.map((s) => <Badge key={s} variant="outline" className="text-muted-foreground">missing: {s}</Badge>)}
+                    {m.required.missing.map((s) => <Badge key={s} variant="outline" className="border-dashed text-muted-foreground opacity-60">missing: {s}</Badge>)}
                   </div>
                 </div>
 
@@ -106,7 +122,7 @@ export const MatchesPage: React.FC = () => {
                     <p className="text-xs font-medium text-muted-foreground mb-1.5">Nice-to-have skills</p>
                     <div className="flex flex-wrap gap-1.5">
                       {m.nice.matched.map((s) => <Badge key={s} variant="secondary">{s}</Badge>)}
-                      {m.nice.missing.map((s) => <Badge key={s} variant="outline" className="text-muted-foreground">missing: {s}</Badge>)}
+                      {m.nice.missing.map((s) => <Badge key={s} variant="outline" className="border-dashed text-muted-foreground opacity-60">missing: {s}</Badge>)}
                     </div>
                   </div>
                 )}
