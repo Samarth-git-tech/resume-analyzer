@@ -29,7 +29,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
 Configure these in `nlp-service/.env` (see `.env.example`):
 - `NLP_SERVICE_KEY`: Internal shared secret (at least 32 characters).
 - `ENV`: `development` or `production`.
-- `HOST` / `PORT`: Default bind host (`127.0.0.1`) and port (`8000` in `.env.example`, or pass `--port 8001` to uvicorn).
+- `HOST` / `PORT`: Default bind host (`127.0.0.1`) and port (`8001` in `.env.example`, or pass `--port 8001` to uvicorn).
 - `USE_EMBEDDINGS`: `true` (default) uses hybrid scoring (50% keyword rule score + 50% `all-MiniLM-L6-v2` cosine similarity, `method: "hybrid"`). Set to `false` to skip loading the embedding model and use rule scoring only (`method: "rules_only"`, `embedding_score: 0.0`).
 
 ## Endpoints
