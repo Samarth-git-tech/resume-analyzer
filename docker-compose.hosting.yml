@@ -1,0 +1,42 @@
+# Public hosting overlay. Use it TOGETHER with docker-compose.prod.yml (needs Docker Compose v2.24+):
+#   docker compose -f docker-compose.prod.yml -f docker-compose.hosting.yml --env-file .env.prod up -d --build
+#
+# What it changes compared with the plain production stack:
+#   - Caddy is the only public entry point (ports 80 and 443) and gets a free HTTPS certificate.
+#   - The web client and the mail inbox are no longer published to the whole internet.
+#   - Mailpit is reachable only from the server itself (use an SSH tunnel to read it).
+#   - E-mail settings can point to a real SMTP provider through .env.prod.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [client, server]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env.prod, for example resume.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  client:
+    ports: !reset []
+
+  mailpit:
+    ports: !override
+      - "127.0.0.1:8025:8025"
+
+  server:
+    environment:
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-Resume Analyzer <no-reply@resumeanalyzer.local>}
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,14 @@
+# Caddy gets and renews the HTTPS certificate for $DOMAIN automatically.
+# /api goes straight to the Express server (one proxy hop, so rate limits see the real visitor IP);
+# everything else is the static web client.
+{$DOMAIN} {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy server:5000
+	}
+
+	handle {
+		reverse_proxy client:80
+	}
+}
